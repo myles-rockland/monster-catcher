@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="StartTransitionEvent" format=3 uid="uid://0n5st25u21t7"]
+
+[ext_resource type="Script" uid="uid://dmmhhvybqrhgq" path="res://scripts/events/StartTransitionEvent.cs" id="1_vy5ab"]
+
+[resource]
+script = ExtResource("1_vy5ab")
+metadata/_custom_type_script = "uid://dmmhhvybqrhgq"

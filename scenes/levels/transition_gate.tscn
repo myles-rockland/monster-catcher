@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b76v8whrlckwp"]
+
+[ext_resource type="Script" uid="uid://cpjg4w2c0f3tw" path="res://scripts/objects/TransitionGate.cs" id="1_n08rl"]
+[ext_resource type="Resource" uid="uid://0n5st25u21t7" path="res://data/events/start_transition_event.tres" id="2_1ihif"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gvo7x"]
+
+[node name="TransitionGate" type="Area2D" unique_id=184903142 node_paths=PackedStringArray("PlayerSpawn")]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_n08rl")
+StartTransitionEvent = ExtResource("2_1ihif")
+PlayerSpawn = NodePath("PlayerSpawn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=227332341]
+shape = SubResource("RectangleShape2D_gvo7x")
+
+[node name="PlayerSpawn" type="Node2D" parent="." unique_id=705595140]
+position = Vector2(0, 29)
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]

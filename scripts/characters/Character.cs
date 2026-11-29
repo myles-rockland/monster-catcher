@@ -26,6 +26,22 @@ public partial class Character : CharacterBody2D
         { new Vector2I(-1, -1), "left" },
     };
 
+    public enum FacingDirection
+    {
+        UP,
+        DOWN,
+        LEFT,
+        RIGHT
+    }
+
+    public Dictionary<FacingDirection, Vector2I> directionToVector = new()
+    {
+        { FacingDirection.UP, Vector2I.Up },
+        { FacingDirection.DOWN, Vector2I.Down },
+        { FacingDirection.LEFT, Vector2I.Left },
+        { FacingDirection.RIGHT, Vector2I.Right },
+    };
+
     public override void _Process(double delta)
     {
         StateMachine.Update(delta);

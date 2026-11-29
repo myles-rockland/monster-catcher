@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_oeaqe")
 LocationName = "Overworld"
+Scene = "uid://itgbxrg6kt44"
 metadata/_custom_type_script = "uid://ctaucp0680tma"

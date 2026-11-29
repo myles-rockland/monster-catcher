@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://eb845miujtf0"]
 
 [ext_resource type="Script" uid="uid://sfc0rtr4i0f8" path="res://scripts/ui/TransitionLayer.cs" id="1_ai32i"]
-[ext_resource type="Resource" uid="uid://0n5st25u21t7" path="res://data/events/start_transition_event.tres" id="2_me7cl"]
+[ext_resource type="Resource" uid="uid://0n5st25u21t7" path="res://data/events/ui/start_transition_event.tres" id="2_me7cl"]
 
 [node name="TransitionLayer" type="CanvasLayer" unique_id=1788878704 node_paths=PackedStringArray("ColorRect")]
 script = ExtResource("1_ai32i")

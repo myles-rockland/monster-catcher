@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cmhytncdxb1uc" path="res://scripts/value_reference/IntReference.cs" id="1_3v2sh"]
 [ext_resource type="Script" uid="uid://ctlqvn4fory2c" path="res://scripts/data/runtime_data/PlayerRuntimeData.cs" id="1_ey7ib"]
-[ext_resource type="Resource" uid="uid://co3svq1i3b8ya" path="res://data/biome/biome_grass.tres" id="1_ic3at"]
+[ext_resource type="Resource" uid="uid://dm0d7c864b3u6" path="res://data/biome/biome_desert.tres" id="1_ic3at"]
 [ext_resource type="Resource" uid="uid://bnkywlfd0rbuf" path="res://data/monster/monster_sparchu.tres" id="2_ic3at"]
 [ext_resource type="Script" uid="uid://dten8rplq25e8" path="res://scripts/data/runtime_data/MonsterRuntimeData.cs" id="3_4nkol"]
 [ext_resource type="Resource" uid="uid://c6ktiv1gu3d47" path="res://data/monster/monster_atrox.tres" id="4_dfaj3"]

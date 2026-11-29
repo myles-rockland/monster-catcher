@@ -36,19 +36,19 @@ public partial class TransitionLayer : CanvasLayer
         tween.TweenProperty(ColorRect, "modulate:a", 0.0, 0.8);
     }
 
-    private Action OnSceneChanged;
+    private Action onSceneChanged;
 
     private void ChangeScene(LocationData currentLocation, LocationData targetLocation)
     {
-        OnSceneChanged = () =>
+        onSceneChanged = () =>
         {
             if (GetTree().CurrentScene is Level level)
             {
                 level.SetPlayerSpawnPositionAndDirection(currentLocation);
             }
-            GetTree().SceneChanged -= OnSceneChanged;
+            GetTree().SceneChanged -= onSceneChanged;
         };
-        GetTree().SceneChanged += OnSceneChanged;
+        GetTree().SceneChanged += onSceneChanged;
 
         GetTree().ChangeSceneToFile(targetLocation.Scene);
     }

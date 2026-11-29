@@ -19,7 +19,8 @@ public partial class StateMachine : Node
             state.StateMachine = this;
         }
 
-        ChangeState(StartingState);
+        if (StartingState != null)
+            ChangeState(StartingState);
     }
 
     public void ChangeState(State newState)
@@ -31,16 +32,19 @@ public partial class StateMachine : Node
 
         currentState = newState;
 
-        currentState.Enter();
+        if (currentState != null)
+            currentState.Enter();
     }
 
     public void Update(double delta)
     {
-        currentState.Update(delta);
+        if (currentState != null)
+            currentState.Update(delta);
     }
 
     public void PhysicsUpdate(double delta)
     {
-        currentState.PhysicsUpdate(delta);
+        if (currentState != null)
+            currentState.PhysicsUpdate(delta);
     }
 }

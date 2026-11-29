@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dyywgcsxfv8b4"]
+
+[ext_resource type="Texture2D" uid="uid://cos84nhtt8y0m" path="res://graphics/UI/options1.png" id="1_36rah"]
+[ext_resource type="Texture2D" uid="uid://cr2s5pjt21edh" path="res://graphics/UI/options5.png" id="2_mi3c6"]
+[ext_resource type="Script" uid="uid://xhwwanfvqq8s" path="res://scripts/battle/BattleMainButton.cs" id="3_wcyh4"]
+[ext_resource type="Resource" uid="uid://cybwtu11axuyy" path="res://data/events/battle/battle_main_button_pressed_event.tres" id="4_8nif6"]
+
+[node name="BattleMainButton" type="TextureButton" unique_id=1932587780]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("1_36rah")
+texture_pressed = ExtResource("2_mi3c6")
+texture_hover = ExtResource("2_mi3c6")
+texture_focused = ExtResource("2_mi3c6")
+script = ExtResource("3_wcyh4")
+BattleMainButtonPressedEvent = ExtResource("4_8nif6")

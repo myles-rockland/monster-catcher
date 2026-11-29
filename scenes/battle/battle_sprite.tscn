@@ -2,6 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://c5hulwjx5q0fo" path="res://graphics/battle sprites/Sparchu.png" id="1_33s3l"]
 [ext_resource type="Script" uid="uid://dc7t38xjcti3g" path="res://scripts/battle/BattleSprite.cs" id="2_v2u0t"]
+[ext_resource type="Texture2D" uid="uid://cuiv500vdnptd" path="res://graphics/UI/vbar.png" id="3_35bw7"]
+[ext_resource type="Resource" uid="uid://b8xy812f8blt0" path="res://data/events/battle/monster_ready_bar_filled_event.tres" id="3_61far"]
+[ext_resource type="Resource" uid="uid://d3yao5lnbpg8f" path="res://data/events/battle/battle_sprite_is_ready_event.tres" id="4_ve5ow"]
+[ext_resource type="Script" uid="uid://bhovxvdrsmlxt" path="res://scripts/battle/MonsterReadyProgressBar.cs" id="4_x4l4i"]
+[ext_resource type="Resource" uid="uid://dq5f0q6pckadf" path="res://data/events/battle/unpause_monsters_event.tres" id="5_u0keo"]
 
 [sub_resource type="Animation" id="Animation_v2u0t"]
 length = 0.001
@@ -58,12 +63,67 @@ _data = {
 &"idle": SubResource("Animation_61far")
 }
 
-[node name="BattleSprite" type="Sprite2D" unique_id=1981541841]
+[node name="BattleSprite" type="Sprite2D" unique_id=1981541841 node_paths=PackedStringArray("MonsterNameLabel", "ReadyProgressBar")]
 texture = ExtResource("1_33s3l")
 hframes = 4
 vframes = 2
 script = ExtResource("2_v2u0t")
+MonsterNameLabel = NodePath("Control/NameContainer/MarginContainer/Label")
+ReadyProgressBar = NodePath("Control/ReadyProgressBar")
+MonsterReadyBarFilledEvent = ExtResource("3_61far")
+BattleSpriteIsReadyEvent = ExtResource("4_ve5ow")
+UnpauseMonstersEvent = ExtResource("5_u0keo")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=847756387]
 libraries/ = SubResource("AnimationLibrary_x4l4i")
 autoplay = &"idle"
+
+[node name="Control" type="Control" parent="." unique_id=2058334551]
+custom_minimum_size = Vector2(80, 120)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.0
+offset_top = -68.0
+offset_right = -28.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NameContainer" type="PanelContainer" parent="Control" unique_id=1673058675]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/NameContainer" unique_id=1258233793]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 2
+
+[node name="Label" type="Label" parent="Control/NameContainer/MarginContainer" unique_id=956816331]
+layout_mode = 2
+text = "Monster"
+
+[node name="ReadyProgressBar" type="TextureProgressBar" parent="Control" unique_id=1636713892 node_paths=PackedStringArray("BattleSprite")]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+grow_vertical = 2
+step = 0.01
+value = 50.0
+fill_mode = 3
+texture_under = ExtResource("3_35bw7")
+texture_progress = ExtResource("3_35bw7")
+tint_under = Color(0.12156863, 0.12156863, 0.12156863, 1)
+tint_progress = Color(1, 1, 0.41568628, 1)
+script = ExtResource("4_x4l4i")
+BattleSprite = NodePath("../..")
+MonsterReadyBarFilledEvent = ExtResource("3_61far")

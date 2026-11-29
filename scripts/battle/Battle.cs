@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Runtime.InteropServices;
 
 [GlobalClass]
 public partial class Battle : Node2D
@@ -15,6 +16,62 @@ public partial class Battle : Node2D
 
     [Export] public PlayerRuntimeData TestPlayerRuntimeData { get; set; }
     [Export] public TrainerRuntimeData TestTrainerRuntimeData { get; set; }
+
+    [Export] public BattleSpriteEvent BattleSpriteIsReadyEvent { get; set; }
+    [Export] public BattleMenu BattleMenu { get; set; }
+    [Export] public Event DefendEvent { get; set; }
+    [Export] public Event UnpauseMonstersEvent { get; set; }
+
+    private BattleSprite currentBattleSprite;
+    private Action onTimerTimeout;
+
+    public override void _EnterTree()
+    {
+        base._EnterTree();
+        BattleSpriteIsReadyEvent.EventInvoked += OnBattleSpriteIsReady;
+        DefendEvent.EventInvoked += OnDefend;
+    }
+
+    public override void _ExitTree()
+    {
+        DefendEvent.EventInvoked -= OnDefend;
+        BattleSpriteIsReadyEvent.EventInvoked -= OnBattleSpriteIsReady;
+        base._ExitTree();
+    }
+
+    private void OnBattleSpriteIsReady(BattleSprite battleSprite)
+    {
+        currentBattleSprite = battleSprite;
+        if (currentBattleSprite.IsPlayable)
+        {
+            BattleMenu.Reveal(currentBattleSprite);
+        }
+        else
+        {
+            GD.Print("Enemy Monster Attack");
+            ContinueBattle();
+        }
+    }
+
+    private void OnDefend()
+    {
+        BattleMenu.Finish();
+        ContinueBattle();
+    }
+
+    private void ContinueBattle()
+    {
+        var timer = GetTree().CreateTimer(0.5);
+
+        onTimerTimeout = () =>
+        {
+            currentBattleSprite = null;
+            UnpauseMonstersEvent.Invoke();
+            timer.Timeout -= onTimerTimeout;
+        };
+
+        timer.Timeout += onTimerTimeout;
+    }
 
     public override void _Ready()
     {

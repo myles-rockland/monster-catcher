@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="BattleSpriteEvent" format=3 uid="uid://d3yao5lnbpg8f"]
+
+[ext_resource type="Script" uid="uid://plfg7ln3m678" path="res://scripts/events/BattleSpriteEvent.cs" id="1_xmbt8"]
+
+[resource]
+script = ExtResource("1_xmbt8")
+metadata/_custom_type_script = "uid://plfg7ln3m678"

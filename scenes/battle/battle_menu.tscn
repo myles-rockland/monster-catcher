@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://ba7jpavgaofjm"]
+
+[ext_resource type="PackedScene" uid="uid://dyywgcsxfv8b4" path="res://scenes/battle/battle_main_button.tscn" id="1_3v38m"]
+[ext_resource type="Script" uid="uid://c7akswihpcwy4" path="res://scripts/battle/BattleMenu.cs" id="1_m1oo7"]
+[ext_resource type="Texture2D" uid="uid://cllxlkbm6ioqj" path="res://graphics/UI/options2.png" id="2_m1oo7"]
+[ext_resource type="Texture2D" uid="uid://x1a5sl6evvjw" path="res://graphics/UI/options6.png" id="3_lsnws"]
+[ext_resource type="Texture2D" uid="uid://cudw735jh1fm1" path="res://graphics/UI/options3.png" id="4_7jfhj"]
+[ext_resource type="Texture2D" uid="uid://bhmolsn16q8dp" path="res://graphics/UI/options7.png" id="5_plmdg"]
+[ext_resource type="Texture2D" uid="uid://cwrp5cpdxakaq" path="res://graphics/UI/options4.png" id="6_knuho"]
+[ext_resource type="Texture2D" uid="uid://ilhrjtay5f2u" path="res://graphics/UI/options8.png" id="7_88cwg"]
+[ext_resource type="Script" uid="uid://dh0kf0v24dumj" path="res://scripts/state_machine/StateMachine.cs" id="9_7jfhj"]
+[ext_resource type="Script" uid="uid://bffdxxwfsejci" path="res://scripts/state_machine/states/battle_menu/MainBattleMenuState.cs" id="10_plmdg"]
+[ext_resource type="Script" uid="uid://dnelm5qmfnqip" path="res://scripts/state_machine/states/battle_menu/AttackBattleMenuState.cs" id="11_a3wf2"]
+[ext_resource type="Resource" uid="uid://diwidmgirbs84" path="res://data/events/battle/defend_event.tres" id="11_y7ccn"]
+[ext_resource type="Script" uid="uid://bltct1n8bnnge" path="res://scripts/state_machine/states/battle_menu/DefendBattleMenuState.cs" id="12_y7ccn"]
+[ext_resource type="Script" uid="uid://bhlgkm0qv10q8" path="res://scripts/state_machine/states/battle_menu/SwapBattleMenuState.cs" id="13_glc7a"]
+[ext_resource type="Script" uid="uid://sbofmt0ttngq" path="res://scripts/state_machine/states/battle_menu/CatchBattleMenuState.cs" id="14_hrcix"]
+
+[node name="BattleMenu" type="Control" unique_id=2114386612 node_paths=PackedStringArray("StateMachine", "MainBattleMenuState", "MainSelection")]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m1oo7")
+StateMachine = NodePath("StateMachine")
+MainBattleMenuState = NodePath("StateMachine/MainBattleMenuState")
+MainSelection = NodePath("MainSelection")
+
+[node name="MainSelection" type="Control" parent="." unique_id=1845123349]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Attack" parent="MainSelection" unique_id=1932587780 instance=ExtResource("1_3v38m")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="Defend" parent="MainSelection" unique_id=1054503543 instance=ExtResource("1_3v38m")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+texture_normal = ExtResource("2_m1oo7")
+texture_pressed = ExtResource("3_lsnws")
+texture_hover = ExtResource("3_lsnws")
+texture_focused = ExtResource("3_lsnws")
+
+[node name="Swap" parent="MainSelection" unique_id=1948266165 instance=ExtResource("1_3v38m")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+texture_normal = ExtResource("4_7jfhj")
+texture_pressed = ExtResource("5_plmdg")
+texture_hover = ExtResource("5_plmdg")
+texture_focused = ExtResource("5_plmdg")
+
+[node name="Catch" parent="MainSelection" unique_id=247109410 instance=ExtResource("1_3v38m")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+texture_normal = ExtResource("6_knuho")
+texture_pressed = ExtResource("7_88cwg")
+texture_hover = ExtResource("7_88cwg")
+texture_focused = ExtResource("7_88cwg")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1196138597]
+script = ExtResource("9_7jfhj")
+metadata/_custom_type_script = "uid://dh0kf0v24dumj"
+
+[node name="MainBattleMenuState" type="Node" parent="StateMachine" unique_id=397872370 node_paths=PackedStringArray("MainSelection", "IndexToBattleMenuState", "BattleMenu")]
+script = ExtResource("10_plmdg")
+MainSelection = NodePath("../../MainSelection")
+IndexToBattleMenuState = {
+0: NodePath("../AttackBattleMenuState"),
+1: NodePath("../DefendBattleMenuState"),
+2: NodePath("../SwapBattleMenuState"),
+3: NodePath("../CatchBattleMenuState")
+}
+DefendEvent = ExtResource("11_y7ccn")
+BattleMenu = NodePath("../..")
+metadata/_custom_type_script = "uid://bffdxxwfsejci"
+
+[node name="AttackBattleMenuState" type="Node" parent="StateMachine" unique_id=407781945 node_paths=PackedStringArray("BattleMenu")]
+script = ExtResource("11_a3wf2")
+BattleMenu = NodePath("../..")
+metadata/_custom_type_script = "uid://dnelm5qmfnqip"
+
+[node name="DefendBattleMenuState" type="Node" parent="StateMachine" unique_id=20610727 node_paths=PackedStringArray("BattleMenu")]
+script = ExtResource("12_y7ccn")
+BattleMenu = NodePath("../..")
+metadata/_custom_type_script = "uid://bltct1n8bnnge"
+
+[node name="SwapBattleMenuState" type="Node" parent="StateMachine" unique_id=1816260778 node_paths=PackedStringArray("BattleMenu")]
+script = ExtResource("13_glc7a")
+BattleMenu = NodePath("../..")
+metadata/_custom_type_script = "uid://bhlgkm0qv10q8"
+
+[node name="CatchBattleMenuState" type="Node" parent="StateMachine" unique_id=1613554987 node_paths=PackedStringArray("BattleMenu")]
+script = ExtResource("14_hrcix")
+BattleMenu = NodePath("../..")
+metadata/_custom_type_script = "uid://sbofmt0ttngq"

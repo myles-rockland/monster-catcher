@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://bltct1n8bnnge" path="res://scripts/state_machine/states/battle_menu/DefendBattleMenuState.cs" id="12_y7ccn"]
 [ext_resource type="Script" uid="uid://bhlgkm0qv10q8" path="res://scripts/state_machine/states/battle_menu/SwapBattleMenuState.cs" id="13_glc7a"]
 [ext_resource type="Script" uid="uid://sbofmt0ttngq" path="res://scripts/state_machine/states/battle_menu/CatchBattleMenuState.cs" id="14_hrcix"]
+[ext_resource type="PackedScene" uid="uid://b26h18gd2nalb" path="res://scenes/battle/battle_attack_button.tscn" id="16_glc7a"]
 
 [node name="BattleMenu" type="Control" unique_id=2114386612 node_paths=PackedStringArray("StateMachine", "MainBattleMenuState", "MainSelection")]
 layout_mode = 3
@@ -109,8 +110,10 @@ DefendEvent = ExtResource("11_y7ccn")
 BattleMenu = NodePath("../..")
 metadata/_custom_type_script = "uid://bffdxxwfsejci"
 
-[node name="AttackBattleMenuState" type="Node" parent="StateMachine" unique_id=407781945 node_paths=PackedStringArray("BattleMenu")]
+[node name="AttackBattleMenuState" type="Node" parent="StateMachine" unique_id=407781945 node_paths=PackedStringArray("AttackContainer", "BattleMenu")]
 script = ExtResource("11_a3wf2")
+AttackContainer = NodePath("../../AttackButtonContainer")
+BattleAttackButtonScene = ExtResource("16_glc7a")
 BattleMenu = NodePath("../..")
 metadata/_custom_type_script = "uid://dnelm5qmfnqip"
 
@@ -128,3 +131,27 @@ metadata/_custom_type_script = "uid://bhlgkm0qv10q8"
 script = ExtResource("14_hrcix")
 BattleMenu = NodePath("../..")
 metadata/_custom_type_script = "uid://sbofmt0ttngq"
+
+[node name="AttackButtonContainer" type="GridContainer" parent="." unique_id=299850065]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 40.0
+offset_top = -33.0
+offset_right = 120.0
+offset_bottom = 33.0
+grow_vertical = 2
+columns = 2
+
+[node name="BattleAttackButton" parent="AttackButtonContainer" unique_id=1676598275 instance=ExtResource("16_glc7a")]
+layout_mode = 2
+
+[node name="BattleAttackButton2" parent="AttackButtonContainer" unique_id=912338626 instance=ExtResource("16_glc7a")]
+layout_mode = 2
+
+[node name="BattleAttackButton3" parent="AttackButtonContainer" unique_id=130496907 instance=ExtResource("16_glc7a")]
+layout_mode = 2
+
+[node name="BattleAttackButton4" parent="AttackButtonContainer" unique_id=359680409 instance=ExtResource("16_glc7a")]
+layout_mode = 2

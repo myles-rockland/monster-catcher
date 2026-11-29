@@ -25,30 +25,22 @@ public partial class MainBattleMenuState : BattleMenuState
 
     private void SetupMainButton()
     {
+        var loopCount = (BattleMenu.IsTrainerBattle) ? 3 : MainSelection.GetChildCount();
+        var multiplier = (BattleMenu.IsTrainerBattle) ? 1f : 1.5f;
+
+        for (int i = 0; i < loopCount; i++)
+        {
+            var button = MainSelection.GetChild(i) as BattleMainButton;
+            var angle = Mathf.DegToRad((DegreesBetweenButtons * i) - DegreesBetweenButtons * multiplier);
+            button.Position = ButtonDistanceFromMonster.Rotated(angle) + ButtonOffsetAfterRotation;
+
+            button.CurrentBattleMenuState = this;
+            button.TargetBattleMenuState = IndexToBattleMenuState[i];
+        }
+
         if (BattleMenu.IsTrainerBattle)
         {
-            for (int i = 0; i < 3; i++)
-            {
-                var button = MainSelection.GetChild(i) as BattleMainButton;
-                var angle = Mathf.DegToRad((DegreesBetweenButtons * i) - DegreesBetweenButtons);
-                button.Position = ButtonDistanceFromMonster.Rotated(angle) + ButtonOffsetAfterRotation;
-
-                button.CurrentBattleMenuState = this;
-                button.TargetBattleMenuState = IndexToBattleMenuState[i];
-            }
             (MainSelection.GetChild(-1) as CanvasItem)?.Hide();
-        }
-        else
-        {
-            for (int i = 0; i < MainSelection.GetChildCount(); i++)
-            {
-                var button = MainSelection.GetChild(i) as BattleMainButton;
-                var angle = Mathf.DegToRad((DegreesBetweenButtons * i) - DegreesBetweenButtons * 1.5f);
-                button.Position = ButtonDistanceFromMonster.Rotated(angle) + ButtonOffsetAfterRotation;
-
-                button.CurrentBattleMenuState = this;
-                button.TargetBattleMenuState = IndexToBattleMenuState[i];
-            }
         }
 
         onFrameProcessed = () =>
@@ -72,10 +64,19 @@ public partial class MainBattleMenuState : BattleMenuState
 
     private void ButtonHandler(BattleMenuState currentBattleMenuState, BattleMenuState targetBattleMenuState)
     {
+        GD.Print("Button handler!");
         // Do different things depending on what button was pressed...
-        if (currentBattleMenuState is MainBattleMenuState && targetBattleMenuState is DefendBattleMenuState)
+        if (currentBattleMenuState is MainBattleMenuState)
         {
-            DefendEvent.Invoke();
+            if (targetBattleMenuState is AttackBattleMenuState)
+                StateMachine.ChangeState(targetBattleMenuState);
+
+            else if (targetBattleMenuState is DefendBattleMenuState)
+                DefendEvent.Invoke();
         }
+        //if (currentBattleMenuState is MainBattleMenuState && targetBattleMenuState is DefendBattleMenuState)
+        //{
+        //    DefendEvent.Invoke();
+        //}
     }
 }

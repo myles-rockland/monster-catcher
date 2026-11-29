@@ -9,11 +9,15 @@ public partial class BattleMenu : Control
 
     public bool IsTrainerBattle { get; set; } = false;
 
-    private MonsterRuntimeData monsterRuntimeData;
+    public MonsterRuntimeData MonsterRuntimeData { get; private set; }
 
     public override void _Ready()
     {
-        MainSelection.Hide();
+        foreach (var node in GetChildren())
+        {
+            if (node is CanvasItem canvasItem)
+                canvasItem.Hide();
+        }
     }
 
     public void Reveal(BattleSprite battleSprite)
@@ -23,7 +27,7 @@ public partial class BattleMenu : Control
         StateMachine.ChangeState(MainBattleMenuState);
 
         GlobalPosition = battleSprite.GlobalPosition;
-        monsterRuntimeData = battleSprite.MonsterRuntimeData;
+        MonsterRuntimeData = battleSprite.MonsterRuntimeData;
     }
 
     public void Finish()

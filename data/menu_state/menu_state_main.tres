@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="MenuStateData" format=3 uid="uid://g2kohfne43gj"]
 
-[ext_resource type="Script" uid="uid://pjrxbln3otvu" path="res://scripts/data/MenuStateData.cs" id="1_bq87i"]
+[ext_resource type="Script" uid="uid://pjrxbln3otvu" path="res://scripts/data/design_data/MenuStateData.cs" id="1_bq87i"]
 
 [resource]
 script = ExtResource("1_bq87i")

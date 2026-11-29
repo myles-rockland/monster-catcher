@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="TrainerRuntimeData" format=3 uid="uid://de3gcbmq3iqi6"]
+
+[ext_resource type="Script" uid="uid://cmhytncdxb1uc" path="res://scripts/value_reference/IntReference.cs" id="1_1ykko"]
+[ext_resource type="Script" uid="uid://bd2g3xe2pb6xg" path="res://scripts/data/runtime_data/TrainerRuntimeData.cs" id="1_6vc15"]
+[ext_resource type="Resource" uid="uid://bnkywlfd0rbuf" path="res://data/monster/monster_sparchu.tres" id="2_fsguh"]
+[ext_resource type="Script" uid="uid://dten8rplq25e8" path="res://scripts/data/runtime_data/MonsterRuntimeData.cs" id="3_yqnvn"]
+[ext_resource type="Resource" uid="uid://eusj7xqpo1k4" path="res://data/monster/monster_gulfin.tres" id="4_1ykko"]
+[ext_resource type="Resource" uid="uid://3fjw5u5upeu4" path="res://data/monster/monster_jacana.tres" id="5_tocd4"]
+
+[sub_resource type="Resource" id="Resource_yqnvn"]
+script = ExtResource("1_1ykko")
+Value = 14
+metadata/_custom_type_script = "uid://cmhytncdxb1uc"
+
+[sub_resource type="Resource" id="Resource_bkvqp"]
+script = ExtResource("1_1ykko")
+Value = 18
+metadata/_custom_type_script = "uid://cmhytncdxb1uc"
+
+[sub_resource type="Resource" id="Resource_ola2t"]
+script = ExtResource("3_yqnvn")
+MonsterData = ExtResource("2_fsguh")
+CurrentHP = SubResource("Resource_yqnvn")
+CurrentLevel = SubResource("Resource_bkvqp")
+metadata/_custom_type_script = "uid://dten8rplq25e8"
+
+[sub_resource type="Resource" id="Resource_3fyr7"]
+script = ExtResource("1_1ykko")
+Value = 9
+metadata/_custom_type_script = "uid://cmhytncdxb1uc"
+
+[sub_resource type="Resource" id="Resource_1ykko"]
+script = ExtResource("1_1ykko")
+Value = 19
+metadata/_custom_type_script = "uid://cmhytncdxb1uc"
+
+[sub_resource type="Resource" id="Resource_pqt5p"]
+script = ExtResource("3_yqnvn")
+MonsterData = ExtResource("4_1ykko")
+CurrentHP = SubResource("Resource_3fyr7")
+CurrentLevel = SubResource("Resource_1ykko")
+metadata/_custom_type_script = "uid://dten8rplq25e8"
+
+[sub_resource type="Resource" id="Resource_tocd4"]
+script = ExtResource("1_1ykko")
+Value = 3
+metadata/_custom_type_script = "uid://cmhytncdxb1uc"
+
+[sub_resource type="Resource" id="Resource_fsguh"]
+script = ExtResource("1_1ykko")
+Value = 17
+metadata/_custom_type_script = "uid://cmhytncdxb1uc"
+
+[sub_resource type="Resource" id="Resource_bdkv5"]
+script = ExtResource("3_yqnvn")
+MonsterData = ExtResource("5_tocd4")
+CurrentHP = SubResource("Resource_tocd4")
+CurrentLevel = SubResource("Resource_fsguh")
+metadata/_custom_type_script = "uid://dten8rplq25e8"
+
+[resource]
+script = ExtResource("1_6vc15")
+OwnedMonsters = Array[Object]([SubResource("Resource_ola2t"), SubResource("Resource_pqt5p"), SubResource("Resource_bdkv5")])
+metadata/_custom_type_script = "uid://bd2g3xe2pb6xg"

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="LocationData" format=3 uid="uid://d3vfi6gcclfcm"]
 
-[ext_resource type="Script" uid="uid://ctaucp0680tma" path="res://scripts/data/LocationData.cs" id="1_5db8j"]
+[ext_resource type="Script" uid="uid://ctaucp0680tma" path="res://scripts/data/design_data/LocationData.cs" id="1_5db8j"]
 
 [resource]
 script = ExtResource("1_5db8j")

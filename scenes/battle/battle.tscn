@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://drqtlydq74ovm"]
+
+[ext_resource type="Texture2D" uid="uid://ckr0isu4oe6rb" path="res://graphics/backgrounds/background1.png" id="1_7gynk"]
+[ext_resource type="Script" uid="uid://dwwvvp5eg33ej" path="res://scripts/battle/Battle.cs" id="1_xd4uy"]
+[ext_resource type="PackedScene" uid="uid://deiv8r2uwkyf4" path="res://scenes/battle/battle_sprite.tscn" id="2_0yh6x"]
+[ext_resource type="Resource" uid="uid://jugj6bnpkfb4" path="res://scripts/data/runtime_data/fake_player_runtime_data.tres" id="3_h0kxc"]
+[ext_resource type="Resource" uid="uid://de3gcbmq3iqi6" path="res://scripts/data/runtime_data/fake_trainer_runtime_data.tres" id="4_fh7rg"]
+
+[node name="Battle" type="Node2D" unique_id=475091417 node_paths=PackedStringArray("PlayerStartPositionsParent", "EnemyStartPositionsParent", "PlayerBattleSpritesParent", "EnemyBattleSpritesParent", "BackgroundSprite")]
+script = ExtResource("1_xd4uy")
+PlayerStartPositionsParent = NodePath("StartPositions/Player")
+EnemyStartPositionsParent = NodePath("StartPositions/Enemy")
+PlayerBattleSpritesParent = NodePath("BattleSprites/Player")
+EnemyBattleSpritesParent = NodePath("BattleSprites/Enemy")
+BattleSpriteScene = ExtResource("2_0yh6x")
+BackgroundSprite = NodePath("Background")
+TestPlayerRuntimeData = ExtResource("3_h0kxc")
+TestTrainerRuntimeData = ExtResource("4_fh7rg")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1091118876]
+texture = ExtResource("1_7gynk")
+metadata/_edit_lock_ = true
+
+[node name="Camera2D" type="Camera2D" parent="Background" unique_id=2092497829]
+zoom = Vector2(3, 3)
+
+[node name="StartPositions" type="Node2D" parent="." unique_id=1857560879]
+
+[node name="Player" type="Node2D" parent="StartPositions" unique_id=684039143]
+
+[node name="Marker2D" type="Marker2D" parent="StartPositions/Player" unique_id=515252126]
+position = Vector2(-243, -17)
+
+[node name="Marker2D2" type="Marker2D" parent="StartPositions/Player" unique_id=464474367]
+position = Vector2(-102, 43)
+
+[node name="Marker2D3" type="Marker2D" parent="StartPositions/Player" unique_id=1654817156]
+position = Vector2(-217, 114)
+
+[node name="Enemy" type="Node2D" parent="StartPositions" unique_id=947851089]
+
+[node name="Marker2D" type="Marker2D" parent="StartPositions/Enemy" unique_id=861336792]
+position = Vector2(218, -20)
+
+[node name="Marker2D2" type="Marker2D" parent="StartPositions/Enemy" unique_id=885838684]
+position = Vector2(79, 42)
+
+[node name="Marker2D3" type="Marker2D" parent="StartPositions/Enemy" unique_id=1734724346]
+position = Vector2(240, 116)
+
+[node name="BattleSprites" type="Node2D" parent="." unique_id=393651443]
+
+[node name="Player" type="Node2D" parent="BattleSprites" unique_id=1105688721]
+
+[node name="Enemy" type="Node2D" parent="BattleSprites" unique_id=984396718]

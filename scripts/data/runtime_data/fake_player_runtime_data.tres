@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="PlayerRuntimeData" format=3 uid="uid://jugj6bnpkfb4"]
+
+[ext_resource type="Script" uid="uid://cmhytncdxb1uc" path="res://scripts/value_reference/IntReference.cs" id="1_3v2sh"]
+[ext_resource type="Script" uid="uid://ctlqvn4fory2c" path="res://scripts/data/runtime_data/PlayerRuntimeData.cs" id="1_ey7ib"]
+[ext_resource type="Resource" uid="uid://co3svq1i3b8ya" path="res://data/biome/biome_grass.tres" id="1_ic3at"]
+[ext_resource type="Resource" uid="uid://bnkywlfd0rbuf" path="res://data/monster/monster_sparchu.tres" id="2_ic3at"]
+[ext_resource type="Script" uid="uid://dten8rplq25e8" path="res://scripts/data/runtime_data/MonsterRuntimeData.cs" id="3_4nkol"]
+[ext_resource type="Resource" uid="uid://c6ktiv1gu3d47" path="res://data/monster/monster_atrox.tres" id="4_dfaj3"]
+[ext_resource type="Resource" uid="uid://3fjw5u5upeu4" path="res://data/monster/monster_jacana.tres" id="5_1r4vl"]
+
+[sub_resource type="Resource" id="Resource_3v2sh"]
+script = ExtResource("1_3v2sh")
+Value = 14
+metadata/_custom_type_script = "uid://cmhytncdxb1uc"
+
+[sub_resource type="Resource" id="Resource_mmpho"]
+script = ExtResource("1_3v2sh")
+Value = 20
+metadata/_custom_type_script = "uid://cmhytncdxb1uc"
+
+[sub_resource type="Resource" id="Resource_x8vg5"]
+script = ExtResource("3_4nkol")
+MonsterData = ExtResource("2_ic3at")
+CurrentHP = SubResource("Resource_3v2sh")
+CurrentLevel = SubResource("Resource_mmpho")
+metadata/_custom_type_script = "uid://dten8rplq25e8"
+
+[sub_resource type="Resource" id="Resource_ic3at"]
+script = ExtResource("1_3v2sh")
+Value = 12
+metadata/_custom_type_script = "uid://cmhytncdxb1uc"
+
+[sub_resource type="Resource" id="Resource_4nkol"]
+script = ExtResource("1_3v2sh")
+Value = 21
+metadata/_custom_type_script = "uid://cmhytncdxb1uc"
+
+[sub_resource type="Resource" id="Resource_il2cn"]
+script = ExtResource("3_4nkol")
+MonsterData = ExtResource("4_dfaj3")
+CurrentHP = SubResource("Resource_ic3at")
+CurrentLevel = SubResource("Resource_4nkol")
+metadata/_custom_type_script = "uid://dten8rplq25e8"
+
+[sub_resource type="Resource" id="Resource_dfaj3"]
+script = ExtResource("1_3v2sh")
+Value = 3
+metadata/_custom_type_script = "uid://cmhytncdxb1uc"
+
+[sub_resource type="Resource" id="Resource_1r4vl"]
+script = ExtResource("1_3v2sh")
+Value = 22
+metadata/_custom_type_script = "uid://cmhytncdxb1uc"
+
+[sub_resource type="Resource" id="Resource_4c8xa"]
+script = ExtResource("3_4nkol")
+MonsterData = ExtResource("5_1r4vl")
+CurrentHP = SubResource("Resource_dfaj3")
+CurrentLevel = SubResource("Resource_1r4vl")
+metadata/_custom_type_script = "uid://dten8rplq25e8"
+
+[resource]
+script = ExtResource("1_ey7ib")
+CurrentBiome = ExtResource("1_ic3at")
+OwnedMonsters = Array[Object]([SubResource("Resource_x8vg5"), SubResource("Resource_il2cn"), SubResource("Resource_4c8xa")])
+metadata/_custom_type_script = "uid://ctlqvn4fory2c"

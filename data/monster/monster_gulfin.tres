@@ -4,9 +4,11 @@
 [ext_resource type="Resource" uid="uid://b45e30lvhakt7" path="res://data/attack/attack_fire.tres" id="2_1851d"]
 [ext_resource type="Resource" uid="uid://duv4osrpbfs5r" path="res://data/attack/attack_heal.tres" id="3_b1vnd"]
 [ext_resource type="Resource" uid="uid://dtdib35retxv0" path="res://data/attack/attack_explosion.tres" id="4_dn8th"]
+[ext_resource type="Texture2D" uid="uid://b3brga1o52701" path="res://graphics/battle sprites/Gulfin.png" id="5_b1vnd"]
 [ext_resource type="Resource" uid="uid://dcr60pybap3kk" path="res://data/element/element_water.tres" id="5_ylj8d"]
-[ext_resource type="Script" uid="uid://cexfd8ltm16i1" path="res://scripts/data/MonsterStats.cs" id="6_6thfm"]
-[ext_resource type="Script" uid="uid://cj1klsedu5df6" path="res://scripts/data/MonsterData.cs" id="7_usiuj"]
+[ext_resource type="Script" uid="uid://cexfd8ltm16i1" path="res://scripts/data/design_data/MonsterStats.cs" id="6_6thfm"]
+[ext_resource type="Texture2D" uid="uid://cqoh4732kmvo7" path="res://graphics/menu sprites/Gulfin.png" id="7_dn8th"]
+[ext_resource type="Script" uid="uid://cj1klsedu5df6" path="res://scripts/data/design_data/MonsterData.cs" id="7_usiuj"]
 
 [sub_resource type="Resource" id="Resource_4wx4l"]
 script = ExtResource("6_6thfm")
@@ -18,8 +20,8 @@ metadata/_custom_type_script = "uid://cexfd8ltm16i1"
 [resource]
 script = ExtResource("7_usiuj")
 MonsterName = "Gulfin"
-BattleTexture = "uid://b3brga1o52701"
-IconTexture = "uid://cqoh4732kmvo7"
+BattleTexture = ExtResource("5_b1vnd")
+IconTexture = ExtResource("7_dn8th")
 Stats = SubResource("Resource_4wx4l")
 Attacks = Dictionary[int, Object]({
 0: ExtResource("1_ylj8d"),

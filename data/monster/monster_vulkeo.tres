@@ -5,8 +5,10 @@
 [ext_resource type="Resource" uid="uid://duv4osrpbfs5r" path="res://data/attack/attack_heal.tres" id="3_tssv5"]
 [ext_resource type="Resource" uid="uid://dtdib35retxv0" path="res://data/attack/attack_explosion.tres" id="4_lrpys"]
 [ext_resource type="Resource" uid="uid://cqtj5jn8g1xkc" path="res://data/element/element_fire.tres" id="5_jx1u6"]
-[ext_resource type="Script" uid="uid://cexfd8ltm16i1" path="res://scripts/data/MonsterStats.cs" id="6_exha0"]
-[ext_resource type="Script" uid="uid://cj1klsedu5df6" path="res://scripts/data/MonsterData.cs" id="7_dq2pb"]
+[ext_resource type="Texture2D" uid="uid://cdtrkm32s71qn" path="res://graphics/battle sprites/Vulkeo.png" id="5_tssv5"]
+[ext_resource type="Script" uid="uid://cexfd8ltm16i1" path="res://scripts/data/design_data/MonsterStats.cs" id="6_exha0"]
+[ext_resource type="Script" uid="uid://cj1klsedu5df6" path="res://scripts/data/design_data/MonsterData.cs" id="7_dq2pb"]
+[ext_resource type="Texture2D" uid="uid://d17ucc6s7th8l" path="res://graphics/menu sprites/Vulkeo.png" id="7_lrpys"]
 
 [sub_resource type="Resource" id="Resource_4wx4l"]
 script = ExtResource("6_exha0")
@@ -18,8 +20,8 @@ metadata/_custom_type_script = "uid://cexfd8ltm16i1"
 [resource]
 script = ExtResource("7_dq2pb")
 MonsterName = "Vulkeo"
-BattleTexture = "uid://cdtrkm32s71qn"
-IconTexture = "uid://d17ucc6s7th8l"
+BattleTexture = ExtResource("5_tssv5")
+IconTexture = ExtResource("7_lrpys")
 Stats = SubResource("Resource_4wx4l")
 Attacks = Dictionary[int, Object]({
 0: ExtResource("1_jx1u6"),

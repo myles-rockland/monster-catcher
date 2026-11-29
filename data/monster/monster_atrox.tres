@@ -5,8 +5,10 @@
 [ext_resource type="Resource" uid="uid://duv4osrpbfs5r" path="res://data/attack/attack_heal.tres" id="3_py45q"]
 [ext_resource type="Resource" uid="uid://dtdib35retxv0" path="res://data/attack/attack_explosion.tres" id="4_jlbft"]
 [ext_resource type="Resource" uid="uid://cqtj5jn8g1xkc" path="res://data/element/element_fire.tres" id="5_kkiou"]
-[ext_resource type="Script" uid="uid://cexfd8ltm16i1" path="res://scripts/data/MonsterStats.cs" id="6_iygam"]
-[ext_resource type="Script" uid="uid://cj1klsedu5df6" path="res://scripts/data/MonsterData.cs" id="7_uyinv"]
+[ext_resource type="Texture2D" uid="uid://cyqsyl6yp7fnn" path="res://graphics/battle sprites/Atrox.png" id="5_py45q"]
+[ext_resource type="Script" uid="uid://cexfd8ltm16i1" path="res://scripts/data/design_data/MonsterStats.cs" id="6_iygam"]
+[ext_resource type="Texture2D" uid="uid://dvqa4eu0mbmub" path="res://graphics/menu sprites/Atrox.png" id="7_jlbft"]
+[ext_resource type="Script" uid="uid://cj1klsedu5df6" path="res://scripts/data/design_data/MonsterData.cs" id="7_uyinv"]
 
 [sub_resource type="Resource" id="Resource_4wx4l"]
 script = ExtResource("6_iygam")
@@ -18,8 +20,8 @@ metadata/_custom_type_script = "uid://cexfd8ltm16i1"
 [resource]
 script = ExtResource("7_uyinv")
 MonsterName = "Atrox"
-BattleTexture = "uid://cyqsyl6yp7fnn"
-IconTexture = "uid://dvqa4eu0mbmub"
+BattleTexture = ExtResource("5_py45q")
+IconTexture = ExtResource("7_jlbft")
 Stats = SubResource("Resource_4wx4l")
 Attacks = Dictionary[int, Object]({
 0: ExtResource("1_yq7et"),

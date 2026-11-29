@@ -1,8 +1,10 @@
 [gd_resource type="Resource" script_class="BiomeData" format=3 uid="uid://hbcbkbb76mie"]
 
-[ext_resource type="Script" uid="uid://c3suttimyfyk1" path="res://scripts/data/BiomeData.cs" id="1_3bdbl"]
+[ext_resource type="Script" uid="uid://c3suttimyfyk1" path="res://scripts/data/design_data/BiomeData.cs" id="1_3bdbl"]
+[ext_resource type="Texture2D" uid="uid://4xkextesg5il" path="res://graphics/backgrounds/background3.png" id="1_b5631"]
 
 [resource]
 script = ExtResource("1_3bdbl")
 BiomeName = "Ice"
+BattleBackgroundTexture = ExtResource("1_b5631")
 metadata/_custom_type_script = "uid://c3suttimyfyk1"

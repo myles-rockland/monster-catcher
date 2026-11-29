@@ -5,9 +5,16 @@ public partial class SearchingForPlayerTrainerState : TrainerState
 {
     [Export] public Timer WatchTimer { get; set; }
     [Export] public NoticedPlayerTrainerState NoticedPlayerTrainerState { get; set; }
+    [Export] public IdleTrainerState IdleTrainerState { get; set; }
 
     public override void Enter()
     {
+        if (Trainer.TrainerData.IsDefeated)
+        {
+            StateMachine.ChangeState(IdleTrainerState);
+            return;
+        }
+
         base.Enter();
         WatchTimer.Start();
         Trainer.UpdateAnimation("idle_");

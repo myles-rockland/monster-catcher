@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d20cm0klefwdj"]
+
+[ext_resource type="Texture2D" uid="uid://c2sseyrs4pu0e" path="res://graphics/objects/hospital.png" id="1_gawjk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tncop"]
+size = Vector2(96, 70)
+
+[node name="Hospital" type="Sprite2D" unique_id=63496105]
+texture = ExtResource("1_gawjk")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1068261332]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=513981728]
+shape = SubResource("RectangleShape2D_tncop")

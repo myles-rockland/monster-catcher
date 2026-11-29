@@ -18,6 +18,7 @@ collision_layer = 4
 collision_mask = 3
 script = ExtResource("2_7ugo5")
 DialogueIdleTrainerState = NodePath("StateMachine/DialogueIdleTrainerState")
+TrainerData = null
 
 [node name="ViewRayCast" parent="." index="3" unique_id=1014297520]
 collision_mask = 2
@@ -25,10 +26,11 @@ collision_mask = 2
 [node name="StateMachine" parent="." index="4" unique_id=1732587208 node_paths=PackedStringArray("StartingState")]
 StartingState = NodePath("SearchingForPlayerTrainerState")
 
-[node name="SearchingForPlayerTrainerState" type="Node" parent="StateMachine" index="0" unique_id=1722817800 node_paths=PackedStringArray("WatchTimer", "NoticedPlayerTrainerState", "Trainer")]
+[node name="SearchingForPlayerTrainerState" type="Node" parent="StateMachine" index="0" unique_id=1722817800 node_paths=PackedStringArray("WatchTimer", "NoticedPlayerTrainerState", "IdleTrainerState", "Trainer")]
 script = ExtResource("3_hbt1t")
 WatchTimer = NodePath("WatchTimer")
 NoticedPlayerTrainerState = NodePath("../NoticedPlayerTrainerState")
+IdleTrainerState = NodePath("../IdleTrainerState")
 Trainer = NodePath("../..")
 metadata/_custom_type_script = "uid://byig5p0cb4rbt"
 

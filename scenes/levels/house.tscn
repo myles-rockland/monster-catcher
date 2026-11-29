@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://b12n8q3qfemqh"]
 
 [ext_resource type="PackedScene" uid="uid://cldbw862ndpmv" path="res://scenes/levels/level.tscn" id="1_mfwd8"]
-[ext_resource type="PackedScene" uid="uid://b76v8whrlckwp" path="res://scenes/levels/transition_gate.tscn" id="2_g6yoe"]
+[ext_resource type="PackedScene" uid="uid://b76v8whrlckwp" path="res://scenes/objects/transition_gate.tscn" id="2_g6yoe"]
 [ext_resource type="Resource" uid="uid://d3vfi6gcclfcm" path="res://data/location/location_house.tres" id="3_jfia5"]
 [ext_resource type="Resource" uid="uid://bd6wbgsf4me88" path="res://data/location/location_overworld.tres" id="4_ap60n"]
 

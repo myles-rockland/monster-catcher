@@ -4,6 +4,7 @@ using System;
 public partial class Trainer : Character, IInteractable
 {
     [Export] public DialogueIdleTrainerState DialogueIdleTrainerState { get; set; }
+    [Export] public TrainerData TrainerData { get; set; }
 
     public static Character characterLookingAtPlayer;
 

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="TrainerData" format=3 uid="uid://7fm2qyfhcvet"]
+
+[ext_resource type="Script" uid="uid://cv5u3qbfg7vyb" path="res://scripts/data/TrainerData.cs" id="1_7qrah"]
+
+[resource]
+script = ExtResource("1_7qrah")
+TrainerName = "Overworld Green Trainer"
+metadata/_custom_type_script = "uid://cv5u3qbfg7vyb"

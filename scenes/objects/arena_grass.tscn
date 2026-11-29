@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://by115ab7wb27g"]
+
+[ext_resource type="Texture2D" uid="uid://38lip2j7nhag" path="res://graphics/objects/arena_grass.png" id="1_0dioi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gvo7x"]
+size = Vector2(112, 84)
+
+[node name="ArenaGrass" type="Sprite2D" unique_id=828541302]
+texture = ExtResource("1_0dioi")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1697668672]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1785134613]
+shape = SubResource("RectangleShape2D_gvo7x")

@@ -33,7 +33,7 @@ public partial class DialogueIdleTrainerState : IdleTrainerState
     private void OnDialogueEnd()
     {
         GD.Print("Entering battle");
-        Trainer.IsDefeated = true;
+        Trainer.TrainerData.IsDefeated = true;
         StateMachine.ChangeState(IdleTrainerState);
     }
 
@@ -56,7 +56,7 @@ public partial class DialogueIdleTrainerState : IdleTrainerState
 
     private void ShowDialogue()
     {
-        var dialogueData = (Trainer.IsDefeated) ? DefeatedDialogue : MeetPlayerDialogue;
+        var dialogueData = (Trainer.TrainerData.IsDefeated) ? DefeatedDialogue : MeetPlayerDialogue;
         DialogueBox.SetData(dialogueData);
 
         DialogueBox.Visible = true;

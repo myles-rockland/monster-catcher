@@ -40,7 +40,7 @@ resource_name = "CatchPressed"
 script = ExtResource("3_hrcix")
 metadata/_custom_type_script = "uid://ohposxwgw2xh"
 
-[node name="BattleMenu" type="Control" unique_id=2114386612 node_paths=PackedStringArray("StateMachine", "MainBattleMenuState", "MainSelection")]
+[node name="BattleMenu" type="Control" unique_id=2114386612 node_paths=PackedStringArray("StateMachine", "MainBattleMenuState", "MainSelection", "StopTimer")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -53,6 +53,7 @@ script = ExtResource("1_m1oo7")
 StateMachine = NodePath("StateMachine")
 MainBattleMenuState = NodePath("StateMachine/MainBattleMenuState")
 MainSelection = NodePath("MainSelection")
+StopTimer = NodePath("Support/StopTimer")
 
 [node name="MainSelection" type="Control" parent="." unique_id=1845123349]
 layout_mode = 1

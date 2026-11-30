@@ -189,3 +189,12 @@ layout_mode = 2
 
 [node name="BattleAttackButton4" parent="AttackButtonContainer" unique_id=359680409 instance=ExtResource("16_glc7a")]
 layout_mode = 2
+
+[node name="Support" type="Control" parent="." unique_id=1868264361]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="StopTimer" type="Timer" parent="Support" unique_id=557838608]
+wait_time = 0.2
+one_shot = true

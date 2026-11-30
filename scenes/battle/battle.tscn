@@ -8,9 +8,12 @@
 [ext_resource type="Resource" uid="uid://d3yao5lnbpg8f" path="res://data/events/battle/battle_sprite_is_ready_event.tres" id="5_pll4o"]
 [ext_resource type="Resource" uid="uid://diwidmgirbs84" path="res://data/events/battle/defend_event.tres" id="6_agsc7"]
 [ext_resource type="PackedScene" uid="uid://ba7jpavgaofjm" path="res://scenes/battle/battle_menu.tscn" id="6_fh7rg"]
+[ext_resource type="Resource" uid="uid://purf16f2bhm7" path="res://data/events/battle/select_event.tres" id="7_fisqk"]
 [ext_resource type="Resource" uid="uid://dq5f0q6pckadf" path="res://data/events/battle/unpause_monsters_event.tres" id="7_oiw7q"]
+[ext_resource type="Resource" uid="uid://1iuaknhfm0i7" path="res://data/events/battle/cancel_event.tres" id="9_mxe8n"]
+[ext_resource type="PackedScene" uid="uid://cvteqlnxbshlu" path="res://scenes/battle/battle_select_sprite.tscn" id="11_fisqk"]
 
-[node name="Battle" type="Node2D" unique_id=475091417 node_paths=PackedStringArray("PlayerStartPositionsParent", "EnemyStartPositionsParent", "PlayerBattleSpritesParent", "EnemyBattleSpritesParent", "BackgroundSprite", "BattleMenu")]
+[node name="Battle" type="Node2D" unique_id=475091417 node_paths=PackedStringArray("PlayerStartPositionsParent", "EnemyStartPositionsParent", "PlayerBattleSpritesParent", "EnemyBattleSpritesParent", "BackgroundSprite", "BattleMenu", "BattleSelectSprite")]
 script = ExtResource("1_xd4uy")
 PlayerStartPositionsParent = NodePath("StartPositions/Player")
 EnemyStartPositionsParent = NodePath("StartPositions/Enemy")
@@ -23,7 +26,10 @@ TestTrainerRuntimeData = ExtResource("4_fh7rg")
 BattleSpriteIsReadyEvent = ExtResource("5_pll4o")
 BattleMenu = NodePath("BattleMenu")
 DefendEvent = ExtResource("6_agsc7")
+SelectEvent = ExtResource("7_fisqk")
 UnpauseMonstersEvent = ExtResource("7_oiw7q")
+BattleSelectSprite = NodePath("EffectSprites/BattleSelectSprite")
+CancelEvent = ExtResource("9_mxe8n")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1091118876]
 texture = ExtResource("1_7gynk")
@@ -63,3 +69,7 @@ position = Vector2(240, 116)
 [node name="Enemy" type="Node2D" parent="BattleSprites" unique_id=984396718]
 
 [node name="BattleMenu" parent="." unique_id=2114386612 instance=ExtResource("6_fh7rg")]
+
+[node name="EffectSprites" type="Node2D" parent="." unique_id=838355039]
+
+[node name="BattleSelectSprite" parent="EffectSprites" unique_id=1813201845 instance=ExtResource("11_fisqk")]

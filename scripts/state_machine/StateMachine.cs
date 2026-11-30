@@ -8,6 +8,7 @@ public partial class StateMachine : Node
     [Export] public State StartingState { get; set; }
 
     private State currentState;
+    public State CurrentState => currentState;
 
     public override void _Ready()
     {

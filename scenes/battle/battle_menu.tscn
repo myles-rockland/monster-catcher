@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dyywgcsxfv8b4" path="res://scenes/battle/battle_main_button.tscn" id="1_3v38m"]
 [ext_resource type="Script" uid="uid://c7akswihpcwy4" path="res://scripts/battle/BattleMenu.cs" id="1_m1oo7"]
 [ext_resource type="Texture2D" uid="uid://cllxlkbm6ioqj" path="res://graphics/UI/options2.png" id="2_m1oo7"]
+[ext_resource type="Script" uid="uid://ohposxwgw2xh" path="res://scripts/events/BattleMainButtonPressedEvent.cs" id="3_hrcix"]
 [ext_resource type="Texture2D" uid="uid://x1a5sl6evvjw" path="res://graphics/UI/options6.png" id="3_lsnws"]
 [ext_resource type="Texture2D" uid="uid://cudw735jh1fm1" path="res://graphics/UI/options3.png" id="4_7jfhj"]
 [ext_resource type="Texture2D" uid="uid://bhmolsn16q8dp" path="res://graphics/UI/options7.png" id="5_plmdg"]
@@ -15,7 +16,29 @@
 [ext_resource type="Script" uid="uid://bltct1n8bnnge" path="res://scripts/state_machine/states/battle_menu/DefendBattleMenuState.cs" id="12_y7ccn"]
 [ext_resource type="Script" uid="uid://bhlgkm0qv10q8" path="res://scripts/state_machine/states/battle_menu/SwapBattleMenuState.cs" id="13_glc7a"]
 [ext_resource type="Script" uid="uid://sbofmt0ttngq" path="res://scripts/state_machine/states/battle_menu/CatchBattleMenuState.cs" id="14_hrcix"]
+[ext_resource type="Resource" uid="uid://purf16f2bhm7" path="res://data/events/battle/select_event.tres" id="15_f44up"]
 [ext_resource type="PackedScene" uid="uid://b26h18gd2nalb" path="res://scenes/battle/battle_attack_button.tscn" id="16_glc7a"]
+[ext_resource type="Script" uid="uid://81qnnb63b6u3" path="res://scripts/state_machine/states/battle_menu/SelectBattleMenuState.cs" id="19_n8s1y"]
+
+[sub_resource type="Resource" id="Resource_hdsmk"]
+resource_name = "AttackPressed"
+script = ExtResource("3_hrcix")
+metadata/_custom_type_script = "uid://ohposxwgw2xh"
+
+[sub_resource type="Resource" id="Resource_or8uq"]
+resource_name = "DefendPressed"
+script = ExtResource("3_hrcix")
+metadata/_custom_type_script = "uid://ohposxwgw2xh"
+
+[sub_resource type="Resource" id="Resource_jqrfg"]
+resource_name = "SwapPressed"
+script = ExtResource("3_hrcix")
+metadata/_custom_type_script = "uid://ohposxwgw2xh"
+
+[sub_resource type="Resource" id="Resource_tf6cf"]
+resource_name = "CatchPressed"
+script = ExtResource("3_hrcix")
+metadata/_custom_type_script = "uid://ohposxwgw2xh"
 
 [node name="BattleMenu" type="Control" unique_id=2114386612 node_paths=PackedStringArray("StateMachine", "MainBattleMenuState", "MainSelection")]
 layout_mode = 3
@@ -50,6 +73,7 @@ anchor_right = 0.0
 anchor_bottom = 0.0
 grow_horizontal = 1
 grow_vertical = 1
+BattleMainButtonPressedEvent = SubResource("Resource_hdsmk")
 
 [node name="Defend" parent="MainSelection" unique_id=1054503543 instance=ExtResource("1_3v38m")]
 layout_mode = 0
@@ -64,6 +88,7 @@ texture_normal = ExtResource("2_m1oo7")
 texture_pressed = ExtResource("3_lsnws")
 texture_hover = ExtResource("3_lsnws")
 texture_focused = ExtResource("3_lsnws")
+BattleMainButtonPressedEvent = SubResource("Resource_or8uq")
 
 [node name="Swap" parent="MainSelection" unique_id=1948266165 instance=ExtResource("1_3v38m")]
 layout_mode = 0
@@ -78,6 +103,7 @@ texture_normal = ExtResource("4_7jfhj")
 texture_pressed = ExtResource("5_plmdg")
 texture_hover = ExtResource("5_plmdg")
 texture_focused = ExtResource("5_plmdg")
+BattleMainButtonPressedEvent = SubResource("Resource_jqrfg")
 
 [node name="Catch" parent="MainSelection" unique_id=247109410 instance=ExtResource("1_3v38m")]
 layout_mode = 0
@@ -92,6 +118,7 @@ texture_normal = ExtResource("6_knuho")
 texture_pressed = ExtResource("7_88cwg")
 texture_hover = ExtResource("7_88cwg")
 texture_focused = ExtResource("7_88cwg")
+BattleMainButtonPressedEvent = SubResource("Resource_tf6cf")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1196138597]
 script = ExtResource("9_7jfhj")
@@ -110,10 +137,12 @@ DefendEvent = ExtResource("11_y7ccn")
 BattleMenu = NodePath("../..")
 metadata/_custom_type_script = "uid://bffdxxwfsejci"
 
-[node name="AttackBattleMenuState" type="Node" parent="StateMachine" unique_id=407781945 node_paths=PackedStringArray("AttackContainer", "BattleMenu")]
+[node name="AttackBattleMenuState" type="Node" parent="StateMachine" unique_id=407781945 node_paths=PackedStringArray("AttackContainer", "SelectBattleMenuState", "BattleMenu")]
 script = ExtResource("11_a3wf2")
 AttackContainer = NodePath("../../AttackButtonContainer")
 BattleAttackButtonScene = ExtResource("16_glc7a")
+SelectBattleMenuState = NodePath("../SelectBattleMenuState")
+SelectEvent = ExtResource("15_f44up")
 BattleMenu = NodePath("../..")
 metadata/_custom_type_script = "uid://dnelm5qmfnqip"
 
@@ -131,6 +160,11 @@ metadata/_custom_type_script = "uid://bhlgkm0qv10q8"
 script = ExtResource("14_hrcix")
 BattleMenu = NodePath("../..")
 metadata/_custom_type_script = "uid://sbofmt0ttngq"
+
+[node name="SelectBattleMenuState" type="Node" parent="StateMachine" unique_id=1521666975 node_paths=PackedStringArray("BattleMenu")]
+script = ExtResource("19_n8s1y")
+BattleMenu = NodePath("../..")
+metadata/_custom_type_script = "uid://81qnnb63b6u3"
 
 [node name="AttackButtonContainer" type="GridContainer" parent="." unique_id=299850065]
 layout_mode = 1

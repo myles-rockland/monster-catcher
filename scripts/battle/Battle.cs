@@ -20,7 +20,11 @@ public partial class Battle : Node2D
     [Export] public BattleSpriteEvent BattleSpriteIsReadyEvent { get; set; }
     [Export] public BattleMenu BattleMenu { get; set; }
     [Export] public Event DefendEvent { get; set; }
+    [Export] public EventWithTwoVariants SelectEvent { get; set; }
     [Export] public Event UnpauseMonstersEvent { get; set; }
+
+    [Export] public BattleSelectSprite BattleSelectSprite { get; set; }
+    [Export] public EventWithVariant CancelEvent { get; set; }
 
     private BattleSprite currentBattleSprite;
     private Action onTimerTimeout;
@@ -30,10 +34,14 @@ public partial class Battle : Node2D
         base._EnterTree();
         BattleSpriteIsReadyEvent.EventInvoked += OnBattleSpriteIsReady;
         DefendEvent.EventInvoked += OnDefend;
+        SelectEvent.EventInvoked += OnSelect;
+        CancelEvent.EventInvoked += OnCancel;
     }
 
     public override void _ExitTree()
     {
+        CancelEvent.EventInvoked -= OnCancel;
+        SelectEvent.EventInvoked -= OnSelect;
         DefendEvent.EventInvoked -= OnDefend;
         BattleSpriteIsReadyEvent.EventInvoked -= OnBattleSpriteIsReady;
         base._ExitTree();
@@ -57,6 +65,21 @@ public partial class Battle : Node2D
     {
         BattleMenu.Finish();
         ContinueBattle();
+    }
+
+    private void OnSelect(Variant variant1, Variant variant2)
+    {
+        if (variant1.As<GodotObject>() is AttackBattleMenuState attackBattleMenuState)
+        {
+            var attackData = (AttackData)variant2;
+            var target = (attackData.IsOffensive) ? EnemyBattleSpritesParent : PlayerBattleSpritesParent;
+            BattleSelectSprite.Activate(target, attackData, attackBattleMenuState);
+        }
+    }
+
+    private void OnCancel(Variant variant)
+    {
+        BattleMenu.Cancel(variant);
     }
 
     private void ContinueBattle()

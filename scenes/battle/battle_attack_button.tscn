@@ -1,11 +1,6 @@
 [gd_scene format=3 uid="uid://b26h18gd2nalb"]
 
 [ext_resource type="Script" uid="uid://bhtajo0tkrlmm" path="res://scripts/battle/BattleAttackButton.cs" id="1_jl12q"]
-[ext_resource type="Script" uid="uid://rh3hvkltj3h6" path="res://scripts/events/BattleAttackButtonPressedEvent.cs" id="2_5f6dv"]
-
-[sub_resource type="Resource" id="Resource_8nif6"]
-script = ExtResource("2_5f6dv")
-metadata/_custom_type_script = "uid://rh3hvkltj3h6"
 
 [node name="BattleAttackButton" type="Button" unique_id=1676598275]
 offset_right = 8.0
@@ -14,4 +9,3 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 text = "Attack"
 script = ExtResource("1_jl12q")
-BattleAttackButtonPressedEvent = SubResource("Resource_8nif6")

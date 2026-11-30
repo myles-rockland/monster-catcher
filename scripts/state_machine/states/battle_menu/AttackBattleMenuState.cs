@@ -7,6 +7,9 @@ public partial class AttackBattleMenuState : BattleMenuState
     [Export] public GridContainer AttackContainer { get; set; }
     [Export] public PackedScene BattleAttackButtonScene { get; set; }
 
+    [Export] public SelectBattleMenuState SelectBattleMenuState { get; set; }
+    [Export] public EventWithTwoVariants SelectEvent { get; set; }
+
     private Action onFrameProcessed;
 
     public override void Enter()
@@ -48,13 +51,12 @@ public partial class AttackBattleMenuState : BattleMenuState
         GetTree().ProcessFrame += onFrameProcessed;
     }
 
-    // BUG: This is being called twice for one button press, investigate
     private void ButtonHandler(BattleMenuState currentBattleMenuState, AttackData attackData)
     {
-        GD.Print("Button handler!");
         if (currentBattleMenuState is AttackBattleMenuState)
         {
-            GD.Print(attackData);
+            StateMachine.ChangeState(SelectBattleMenuState);
+            SelectEvent.Invoke(currentBattleMenuState, attackData);
         }
     }
 }

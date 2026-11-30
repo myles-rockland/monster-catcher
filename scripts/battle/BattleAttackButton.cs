@@ -4,10 +4,15 @@ using System;
 [GlobalClass]
 public partial class BattleAttackButton : Button
 {
-    [Export] public BattleAttackButtonPressedEvent BattleAttackButtonPressedEvent { get; set; }
-    
+    public BattleAttackButtonPressedEvent BattleAttackButtonPressedEvent { get; set; }
     public AttackBattleMenuState AttackBattleMenuState { get; set; }
     public AttackData AttackData { get; set; }
+
+    public BattleAttackButton()
+    {
+        GD.Print("Running BattleAttackButton constructor!");
+        BattleAttackButtonPressedEvent = new BattleAttackButtonPressedEvent();
+    }
 
     public override void _EnterTree()
     {

@@ -7,6 +7,8 @@ public partial class BattleMenu : Control
     [Export] public MainBattleMenuState MainBattleMenuState { get; set; }
     [Export] public Control MainSelection { get; set; }
 
+    [Export] public Timer StopTimer { get; set; }
+
     public bool IsTrainerBattle { get; set; } = false;
 
     public MonsterRuntimeData MonsterRuntimeData { get; private set; }
@@ -17,6 +19,18 @@ public partial class BattleMenu : Control
         {
             if (node is CanvasItem canvasItem)
                 canvasItem.Hide();
+        }
+    }
+
+    public override void _Input(InputEvent @event)
+    {
+        if (Input.IsActionJustPressed("ui_cancel") && StopTimer.TimeLeft <= 0)
+        {
+            if (StateMachine.CurrentState is AttackBattleMenuState
+                || StateMachine.CurrentState is SwapBattleMenuState)
+            {
+                StateMachine.ChangeState(MainBattleMenuState);
+            }
         }
     }
 
@@ -39,5 +53,14 @@ public partial class BattleMenu : Control
 
             Hide();
         }
+    }
+
+    public void Cancel(Variant newBattleMenuState)
+    {
+        if (newBattleMenuState.As<GodotObject>() is AttackBattleMenuState attackBattleMenuState)
+        {
+            StateMachine.ChangeState(attackBattleMenuState);
+        }
+        StopTimer.Start();
     }
 }

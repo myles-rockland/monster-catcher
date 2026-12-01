@@ -95,7 +95,7 @@ public partial class Battle : Node2D
         {
             var attackData = (AttackData)variant2;
             var targetGroup = (attackData.IsOffensive) ? EnemyBattleSpritesParent : PlayerBattleSpritesParent;
-            var target = targetGroup.GetChild(index) as Sprite2D;
+            var target = targetGroup.GetChild(index) as BattleSprite;
             BattleAttackSprite.Play(attackData, target.GlobalPosition);
             currentBattleSprite.AttackAnimation();
 

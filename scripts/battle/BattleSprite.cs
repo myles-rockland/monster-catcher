@@ -14,6 +14,8 @@ public partial class BattleSprite : Sprite2D
 
     [Export] public ElementModifierData ElementModifierData { get; set; }
 
+    [Export] public TextureProgressBar HealthBar { get; set; }
+
     public MonsterRuntimeData MonsterRuntimeData { get; set; }
     public bool IsPlayable = true;
 
@@ -64,6 +66,8 @@ public partial class BattleSprite : Sprite2D
     private void SetupUI()
     {
         MonsterNameLabel.Text = MonsterRuntimeData.MonsterData.MonsterName;
+        HealthBar.MaxValue = MonsterRuntimeData.MonsterData.Stats.MaxHP;
+        HealthBar.Value = MonsterRuntimeData.CurrentHP.Value; // Maybe HP carries over from other battles
     }
 
     public override void _Process(double delta)
@@ -92,7 +96,9 @@ public partial class BattleSprite : Sprite2D
     public void ChangeHealth(double damageAmount, ElementData elementData)
     {
         var modifier = ElementModifierData.ModifierAgainstElement[elementData][MonsterRuntimeData.MonsterData.Element];
-
         MonsterRuntimeData.CurrentHP.Value -= (int)(damageAmount * modifier);
+
+        var tween = CreateTween();
+        tween.TweenProperty(HealthBar, "value", MonsterRuntimeData.CurrentHP.Value, 0.5);
     }
 }

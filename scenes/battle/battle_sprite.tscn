@@ -7,6 +7,9 @@
 [ext_resource type="Resource" uid="uid://d3yao5lnbpg8f" path="res://data/events/battle/battle_sprite_is_ready_event.tres" id="4_ve5ow"]
 [ext_resource type="Script" uid="uid://bhovxvdrsmlxt" path="res://scripts/battle/MonsterReadyProgressBar.cs" id="4_x4l4i"]
 [ext_resource type="Resource" uid="uid://dq5f0q6pckadf" path="res://data/events/battle/unpause_monsters_event.tres" id="5_u0keo"]
+[ext_resource type="Resource" uid="uid://cgxpiern2m43y" path="res://data/element/element_modifiers.tres" id="6_u05qu"]
+[ext_resource type="Texture2D" uid="uid://c3kse3505bb3w" path="res://graphics/UI/h_bar.png" id="9_hmwbb"]
+[ext_resource type="Texture2D" uid="uid://oudfxo8fgcly" path="res://graphics/UI/hbar_inner.png" id="10_hjqas"]
 
 [sub_resource type="Animation" id="Animation_v2u0t"]
 length = 0.001
@@ -63,7 +66,7 @@ _data = {
 &"idle": SubResource("Animation_61far")
 }
 
-[node name="BattleSprite" type="Sprite2D" unique_id=1981541841 node_paths=PackedStringArray("MonsterNameLabel", "ReadyProgressBar", "AnimationPlayer")]
+[node name="BattleSprite" type="Sprite2D" unique_id=1981541841 node_paths=PackedStringArray("MonsterNameLabel", "ReadyProgressBar", "AnimationPlayer", "HealthBar")]
 texture = ExtResource("1_33s3l")
 hframes = 4
 vframes = 2
@@ -74,6 +77,8 @@ MonsterReadyBarFilledEvent = ExtResource("3_61far")
 BattleSpriteIsReadyEvent = ExtResource("4_ve5ow")
 AnimationPlayer = NodePath("AnimationPlayer")
 UnpauseMonstersEvent = ExtResource("5_u0keo")
+ElementModifierData = ExtResource("6_u05qu")
+HealthBar = NodePath("Control/StatsContainers/HealthBar")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=847756387]
 libraries/ = SubResource("AnimationLibrary_x4l4i")
@@ -128,3 +133,22 @@ tint_progress = Color(1, 1, 0.41568628, 1)
 script = ExtResource("4_x4l4i")
 BattleSprite = NodePath("../..")
 MonsterReadyBarFilledEvent = ExtResource("3_61far")
+
+[node name="StatsContainers" type="VBoxContainer" parent="Control" unique_id=1017573388]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HealthBar" type="TextureProgressBar" parent="Control/StatsContainers" unique_id=1262547005]
+layout_mode = 2
+value = 48.0
+texture_under = ExtResource("9_hmwbb")
+texture_progress = ExtResource("10_hjqas")
+tint_under = Color(0.16862746, 0.16862746, 0.16862746, 1)
+tint_progress = Color(1, 0.21960784, 0.21960784, 1)

@@ -17,11 +17,6 @@ ExtResource("2_qvflx"): {
 ExtResource("2_qvflx"): 1.0,
 ExtResource("3_1yrfc"): 2.0,
 ExtResource("1_iyg3r"): 0.5
-},
-ExtResource("1_iyg3r"): {
-ExtResource("1_iyg3r"): 1.0,
-ExtResource("3_1yrfc"): 0.5,
-ExtResource("2_qvflx"): 2.0
 }
 })
 metadata/_custom_type_script = "uid://lnmba8op5yox"

@@ -98,6 +98,10 @@ public partial class Battle : Node2D
             var target = targetGroup.GetChild(index) as Sprite2D;
             BattleAttackSprite.Play(attackData, target.GlobalPosition);
             currentBattleSprite.AttackAnimation();
+
+            var damage = attackData.Amount * currentBattleSprite.MonsterRuntimeData.CurrentLevel.Value * 0.25;
+            var element = attackData.Element;
+            target.ChangeHealth(damage, element);
         }
     }
 

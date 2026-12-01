@@ -12,6 +12,8 @@ public partial class BattleSprite : Sprite2D
 
     [Export] public Event UnpauseMonstersEvent { get; set; }
 
+    [Export] public ElementModifierData ElementModifierData { get; set; }
+
     public MonsterRuntimeData MonsterRuntimeData { get; set; }
     public bool IsPlayable = true;
 
@@ -53,6 +55,7 @@ public partial class BattleSprite : Sprite2D
         GlobalPosition = globalPosition;
         FlipH = isPlayer;
         IsPlayable = isPlayer;
+        monsterRuntimeData.CurrentHP.Value = monsterRuntimeData.MonsterData.Stats.MaxHP;
         this.MonsterRuntimeData = monsterRuntimeData;
         Texture = monsterRuntimeData.MonsterData.BattleTexture;
         SetupUI();
@@ -84,5 +87,12 @@ public partial class BattleSprite : Sprite2D
         };
 
         AnimationPlayer.AnimationFinished += onAnimationFinished;
+    }
+
+    public void ChangeHealth(double damageAmount, ElementData elementData)
+    {
+        var modifier = ElementModifierData.ModifierAgainstElement[elementData][MonsterRuntimeData.MonsterData.Element];
+
+        MonsterRuntimeData.CurrentHP.Value -= (int)(damageAmount * modifier);
     }
 }

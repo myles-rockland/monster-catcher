@@ -8,6 +8,7 @@ public partial class BattleSprite : Sprite2D
     [Export] public TextureProgressBar ReadyProgressBar { get; set; }
     [Export] public BattleSpriteEvent MonsterReadyBarFilledEvent { get; set; }
     [Export] public BattleSpriteEvent BattleSpriteIsReadyEvent { get; set; }
+    [Export] public AnimationPlayer AnimationPlayer { get; set; }
 
     [Export] public Event UnpauseMonstersEvent { get; set; }
 
@@ -16,6 +17,7 @@ public partial class BattleSprite : Sprite2D
 
     private bool paused = false;
 
+    private AnimationMixer.AnimationFinishedEventHandler onAnimationFinished;
 
     public override void _EnterTree()
     {
@@ -69,5 +71,18 @@ public partial class BattleSprite : Sprite2D
                 * MonsterRuntimeData.CurrentLevel.Value 
                 * delta;
         }
+    }
+
+    public void AttackAnimation()
+    {
+        AnimationPlayer.Play("attack");
+
+        onAnimationFinished = (StringName target) =>
+        {
+            AnimationPlayer.AnimationFinished -= onAnimationFinished;
+            AnimationPlayer.Play("idle");
+        };
+
+        AnimationPlayer.AnimationFinished += onAnimationFinished;
     }
 }

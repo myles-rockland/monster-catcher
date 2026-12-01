@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="EventWithThreeVariants" format=3 uid="uid://bvr82yyv54gg5"]
+
+[ext_resource type="Script" uid="uid://o2ft1bhgrvpk" path="res://scripts/events/EventWithThreeVariants.cs" id="1_d5nr6"]
+
+[resource]
+script = ExtResource("1_d5nr6")
+metadata/_custom_type_script = "uid://o2ft1bhgrvpk"

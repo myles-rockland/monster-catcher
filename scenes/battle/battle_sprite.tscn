@@ -63,7 +63,7 @@ _data = {
 &"idle": SubResource("Animation_61far")
 }
 
-[node name="BattleSprite" type="Sprite2D" unique_id=1981541841 node_paths=PackedStringArray("MonsterNameLabel", "ReadyProgressBar")]
+[node name="BattleSprite" type="Sprite2D" unique_id=1981541841 node_paths=PackedStringArray("MonsterNameLabel", "ReadyProgressBar", "AnimationPlayer")]
 texture = ExtResource("1_33s3l")
 hframes = 4
 vframes = 2
@@ -72,6 +72,7 @@ MonsterNameLabel = NodePath("Control/NameContainer/MarginContainer/Label")
 ReadyProgressBar = NodePath("Control/ReadyProgressBar")
 MonsterReadyBarFilledEvent = ExtResource("3_61far")
 BattleSpriteIsReadyEvent = ExtResource("4_ve5ow")
+AnimationPlayer = NodePath("AnimationPlayer")
 UnpauseMonstersEvent = ExtResource("5_u0keo")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=847756387]

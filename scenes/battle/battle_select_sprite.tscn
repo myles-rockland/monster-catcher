@@ -3,8 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://cr2s5pjt21edh" path="res://graphics/UI/options5.png" id="1_355u4"]
 [ext_resource type="Script" uid="uid://cbl25m2au8bkn" path="res://scripts/battle/BattleSelectSprite.cs" id="2_k6jrg"]
 [ext_resource type="Resource" uid="uid://1iuaknhfm0i7" path="res://data/events/battle/cancel_event.tres" id="3_k6jrg"]
+[ext_resource type="Resource" uid="uid://bvr82yyv54gg5" path="res://data/events/battle/use_event.tres" id="4_ophtq"]
 
 [node name="BattleSelectSprite" type="Sprite2D" unique_id=1813201845]
 texture = ExtResource("1_355u4")
 script = ExtResource("2_k6jrg")
 CancelEvent = ExtResource("3_k6jrg")
+UseEvent = ExtResource("4_ophtq")

@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" uid="uid://cqtj5jn8g1xkc" path="res://data/element/element_fire.tres" id="1_juqqf"]
 [ext_resource type="Script" uid="uid://o50khsg63sy4" path="res://scripts/data/design_data/AttackData.cs" id="2_6epen"]
+[ext_resource type="Texture2D" uid="uid://571kj8j1uw6v" path="res://graphics/attack effects/attack4.png" id="2_n0sai"]
 
 [resource]
 script = ExtResource("2_6epen")
@@ -10,5 +11,5 @@ IsOffensive = true
 Cost = 20
 Amount = 100
 Element = ExtResource("1_juqqf")
-Texture = "uid://571kj8j1uw6v"
+Texture = ExtResource("2_n0sai")
 metadata/_custom_type_script = "uid://o50khsg63sy4"

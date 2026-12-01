@@ -5,6 +5,7 @@ using System;
 public partial class BattleSelectSprite : Sprite2D
 {
     [Export] public EventWithVariant CancelEvent;
+    [Export] public EventWithThreeVariants UseEvent;
 
     private Node2D target;
     private Variant info;
@@ -43,6 +44,11 @@ public partial class BattleSelectSprite : Sprite2D
             {
                 Hide();
                 CancelEvent.Invoke(battleMenuState);
+            }
+
+            if (Input.IsActionJustPressed("ui_accept"))
+            {
+                UseEvent.Invoke(index, info, battleMenuState);
             }
         }
     }

@@ -11,9 +11,11 @@
 [ext_resource type="Resource" uid="uid://purf16f2bhm7" path="res://data/events/battle/select_event.tres" id="7_fisqk"]
 [ext_resource type="Resource" uid="uid://dq5f0q6pckadf" path="res://data/events/battle/unpause_monsters_event.tres" id="7_oiw7q"]
 [ext_resource type="Resource" uid="uid://1iuaknhfm0i7" path="res://data/events/battle/cancel_event.tres" id="9_mxe8n"]
+[ext_resource type="Resource" uid="uid://bvr82yyv54gg5" path="res://data/events/battle/use_event.tres" id="10_icoan"]
 [ext_resource type="PackedScene" uid="uid://cvteqlnxbshlu" path="res://scenes/battle/battle_select_sprite.tscn" id="11_fisqk"]
+[ext_resource type="Script" uid="uid://dau1wk14ypjqv" path="res://scripts/battle/BattleAttackSprite.cs" id="14_kd6yx"]
 
-[node name="Battle" type="Node2D" unique_id=475091417 node_paths=PackedStringArray("PlayerStartPositionsParent", "EnemyStartPositionsParent", "PlayerBattleSpritesParent", "EnemyBattleSpritesParent", "BackgroundSprite", "BattleMenu", "BattleSelectSprite")]
+[node name="Battle" type="Node2D" unique_id=475091417 node_paths=PackedStringArray("PlayerStartPositionsParent", "EnemyStartPositionsParent", "PlayerBattleSpritesParent", "EnemyBattleSpritesParent", "BackgroundSprite", "BattleMenu", "BattleSelectSprite", "BattleAttackSprite")]
 script = ExtResource("1_xd4uy")
 PlayerStartPositionsParent = NodePath("StartPositions/Player")
 EnemyStartPositionsParent = NodePath("StartPositions/Enemy")
@@ -30,6 +32,8 @@ SelectEvent = ExtResource("7_fisqk")
 UnpauseMonstersEvent = ExtResource("7_oiw7q")
 BattleSelectSprite = NodePath("EffectSprites/BattleSelectSprite")
 CancelEvent = ExtResource("9_mxe8n")
+UseEvent = ExtResource("10_icoan")
+BattleAttackSprite = NodePath("EffectSprites/BattleAttackSprite")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1091118876]
 texture = ExtResource("1_7gynk")
@@ -73,3 +77,9 @@ position = Vector2(240, 116)
 [node name="EffectSprites" type="Node2D" parent="." unique_id=838355039]
 
 [node name="BattleSelectSprite" parent="EffectSprites" unique_id=1813201845 instance=ExtResource("11_fisqk")]
+visible = false
+
+[node name="BattleAttackSprite" type="Sprite2D" parent="EffectSprites" unique_id=239606382]
+visible = false
+hframes = 4
+script = ExtResource("14_kd6yx")

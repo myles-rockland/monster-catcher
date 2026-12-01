@@ -8,5 +8,5 @@ public partial class AttackData : Resource
     [Export] public int Cost { get; set; }
     [Export] public int Amount { get; set; }
     [Export] public ElementData Element { get; set; }
-    [Export(PropertyHint.File, "*.png")] public string Texture { get; set; }
+    [Export] public Texture2D Texture { get; set; }
 }

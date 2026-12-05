@@ -61,6 +61,11 @@ public partial class BattleMenu : Control
         {
             StateMachine.ChangeState(attackBattleMenuState);
         }
+        else if (newBattleMenuState.As<GodotObject>() is CatchBattleMenuState catchBattleMenuState)
+        {
+            StateMachine.ChangeState(MainBattleMenuState);
+        }
+
         StopTimer.Start();
     }
 }

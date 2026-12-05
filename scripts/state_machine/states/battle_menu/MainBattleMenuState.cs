@@ -73,6 +73,9 @@ public partial class MainBattleMenuState : BattleMenuState
 
             else if (targetBattleMenuState is DefendBattleMenuState)
                 DefendEvent.Invoke();
+
+            else if (targetBattleMenuState is CatchBattleMenuState)
+                StateMachine.ChangeState(targetBattleMenuState);
         }
         //if (currentBattleMenuState is MainBattleMenuState && targetBattleMenuState is DefendBattleMenuState)
         //{

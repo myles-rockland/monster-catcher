@@ -7,6 +7,9 @@ public partial class BattleSelectSprite : Sprite2D
     [Export] public EventWithVariant CancelEvent;
     [Export] public EventWithThreeVariants UseEvent;
 
+    [Export] public Texture2D AttackTexture { get; set; }
+    [Export] public Texture2D CatchTexture { get; set; }
+
     private Node2D target;
     private Variant info;
     private BattleMenuState battleMenuState;
@@ -24,6 +27,12 @@ public partial class BattleSelectSprite : Sprite2D
         target = newTarget;
         info = newInfo;
         battleMenuState = newState;
+        Texture = newState switch
+        {
+            AttackBattleMenuState => AttackTexture,
+            CatchBattleMenuState => CatchTexture,
+            _ => null
+        };
 
         GlobalPosition = (target.GetChild(index) as Node2D).GlobalPosition;
     }
@@ -49,6 +58,7 @@ public partial class BattleSelectSprite : Sprite2D
             if (Input.IsActionJustPressed("ui_accept"))
             {
                 UseEvent.Invoke(index, info, battleMenuState);
+                Hide();
             }
         }
     }

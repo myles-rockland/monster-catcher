@@ -66,7 +66,7 @@ _data = {
 &"idle": SubResource("Animation_61far")
 }
 
-[node name="BattleSprite" type="Sprite2D" unique_id=1981541841 node_paths=PackedStringArray("MonsterNameLabel", "ReadyProgressBar", "AnimationPlayer", "HealthBar")]
+[node name="BattleSprite" type="Sprite2D" unique_id=1981541841 node_paths=PackedStringArray("MonsterNameLabel", "ReadyProgressBar", "AnimationPlayer", "HealthBar", "EnergyBar")]
 texture = ExtResource("1_33s3l")
 hframes = 4
 vframes = 2
@@ -79,6 +79,7 @@ AnimationPlayer = NodePath("AnimationPlayer")
 UnpauseMonstersEvent = ExtResource("5_u0keo")
 ElementModifierData = ExtResource("6_u05qu")
 HealthBar = NodePath("Control/StatsContainers/HealthBar")
+EnergyBar = NodePath("Control/StatsContainers/Control/EnergyBar")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=847756387]
 libraries/ = SubResource("AnimationLibrary_x4l4i")
@@ -144,6 +145,7 @@ anchor_bottom = 1.0
 offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/separation = 0
 
 [node name="HealthBar" type="TextureProgressBar" parent="Control/StatsContainers" unique_id=1262547005]
 layout_mode = 2
@@ -152,3 +154,22 @@ texture_under = ExtResource("9_hmwbb")
 texture_progress = ExtResource("10_hjqas")
 tint_under = Color(0.16862746, 0.16862746, 0.16862746, 1)
 tint_progress = Color(1, 0.21960784, 0.21960784, 1)
+
+[node name="Control" type="Control" parent="Control/StatsContainers" unique_id=669727151]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="EnergyBar" type="TextureProgressBar" parent="Control/StatsContainers/Control" unique_id=1766190387]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+step = 0.1
+value = 35.0
+texture_under = ExtResource("9_hmwbb")
+texture_progress = ExtResource("10_hjqas")
+tint_under = Color(0.16862746, 0.16862746, 0.16862746, 1)
+tint_progress = Color(0.21960784, 0.8039216, 1, 1)

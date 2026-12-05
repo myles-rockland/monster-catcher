@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Reflection;
 
 [GlobalClass]
 public partial class Battle : Node2D
@@ -59,7 +60,21 @@ public partial class Battle : Node2D
         }
         else
         {
-            GD.Print("Enemy Monster Attack");
+            var attackData = currentBattleSprite.GetRandomAttack();
+
+            if (attackData != null)
+            {
+                var targetGroup = (attackData.IsOffensive) ? PlayerBattleSpritesParent : EnemyBattleSpritesParent;
+                var target = targetGroup.GetChildren().PickRandom() as BattleSprite;
+                BattleAttackSprite.Play(attackData, target.GlobalPosition);
+                currentBattleSprite.AttackAnimation();
+
+                var damage = attackData.Amount * currentBattleSprite.MonsterRuntimeData.CurrentLevel.Value * 0.25;
+                var element = attackData.Element;
+                target.ChangeHealth(damage, element);
+                currentBattleSprite.ChangeEnergy(-attackData.Cost);
+            }
+
             ContinueBattle();
         }
     }
@@ -77,6 +92,11 @@ public partial class Battle : Node2D
             var attackData = (AttackData)variant2;
             var target = (attackData.IsOffensive) ? EnemyBattleSpritesParent : PlayerBattleSpritesParent;
             BattleSelectSprite.Activate(target, attackData, attackBattleMenuState);
+        }
+        else if (variant1.As<GodotObject>() is CatchBattleMenuState catchBattleMenuState)
+        {
+            var target = EnemyBattleSpritesParent;
+            BattleSelectSprite.Activate(target, default, catchBattleMenuState);
         }
     }
 
@@ -102,7 +122,20 @@ public partial class Battle : Node2D
             var damage = attackData.Amount * currentBattleSprite.MonsterRuntimeData.CurrentLevel.Value * 0.25;
             var element = attackData.Element;
             target.ChangeHealth(damage, element);
+            currentBattleSprite.ChangeEnergy(-attackData.Cost);
         }
+        else if (battleMenuState is CatchBattleMenuState catchBattleMenuState)
+        {
+            var target = EnemyBattleSpritesParent.GetChild(index) as BattleSprite;
+
+            if (target.MonsterRuntimeData.CurrentHP.Value <= target.MonsterRuntimeData.MonsterData.Stats.MaxHP)
+            {
+                GD.Print("Catch Monster");
+                target.QueueFree();
+            }
+        }
+        
+        ContinueBattle();
     }
 
     private void ContinueBattle()

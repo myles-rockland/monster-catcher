@@ -1,8 +1,75 @@
 [gd_resource type="Resource" script_class="ElementModifierData" format=3 uid="uid://cgxpiern2m43y"]
 
 [ext_resource type="Script" uid="uid://lnmba8op5yox" path="res://scripts/data/design_data/ElementModifierData.cs" id="1_kohmr"]
+[ext_resource type="Resource" uid="uid://cqtj5jn8g1xkc" path="res://data/element/element_fire.tres" id="1_qvflx"]
+[ext_resource type="Script" uid="uid://dkx586xwxsdfj" path="res://scripts/data/design_data/ElementModifierDataItem.cs" id="2_1yrfc"]
+[ext_resource type="Resource" uid="uid://bjan0clp5w7o1" path="res://data/element/element_plant.tres" id="3_6hymb"]
+[ext_resource type="Resource" uid="uid://dcr60pybap3kk" path="res://data/element/element_water.tres" id="4_j0lr1"]
+
+[sub_resource type="Resource" id="Resource_sto3p"]
+script = ExtResource("2_1yrfc")
+AttackingElement = ExtResource("1_qvflx")
+DefendingElement = ExtResource("1_qvflx")
+ModifierAgainstDefending = 1.0
+metadata/_custom_type_script = "uid://dkx586xwxsdfj"
+
+[sub_resource type="Resource" id="Resource_qx0vj"]
+script = ExtResource("2_1yrfc")
+AttackingElement = ExtResource("1_qvflx")
+DefendingElement = ExtResource("3_6hymb")
+ModifierAgainstDefending = 2.0
+metadata/_custom_type_script = "uid://dkx586xwxsdfj"
+
+[sub_resource type="Resource" id="Resource_aiuoy"]
+script = ExtResource("2_1yrfc")
+AttackingElement = ExtResource("1_qvflx")
+DefendingElement = ExtResource("4_j0lr1")
+ModifierAgainstDefending = 0.5
+metadata/_custom_type_script = "uid://dkx586xwxsdfj"
+
+[sub_resource type="Resource" id="Resource_qaeuv"]
+script = ExtResource("2_1yrfc")
+AttackingElement = ExtResource("4_j0lr1")
+DefendingElement = ExtResource("4_j0lr1")
+ModifierAgainstDefending = 1.0
+metadata/_custom_type_script = "uid://dkx586xwxsdfj"
+
+[sub_resource type="Resource" id="Resource_dyloi"]
+script = ExtResource("2_1yrfc")
+AttackingElement = ExtResource("4_j0lr1")
+DefendingElement = ExtResource("1_qvflx")
+ModifierAgainstDefending = 2.0
+metadata/_custom_type_script = "uid://dkx586xwxsdfj"
+
+[sub_resource type="Resource" id="Resource_c3vhr"]
+script = ExtResource("2_1yrfc")
+AttackingElement = ExtResource("4_j0lr1")
+DefendingElement = ExtResource("3_6hymb")
+ModifierAgainstDefending = 0.5
+metadata/_custom_type_script = "uid://dkx586xwxsdfj"
+
+[sub_resource type="Resource" id="Resource_jlyjj"]
+script = ExtResource("2_1yrfc")
+AttackingElement = ExtResource("3_6hymb")
+DefendingElement = ExtResource("3_6hymb")
+ModifierAgainstDefending = 1.0
+metadata/_custom_type_script = "uid://dkx586xwxsdfj"
+
+[sub_resource type="Resource" id="Resource_ggx2h"]
+script = ExtResource("2_1yrfc")
+AttackingElement = ExtResource("3_6hymb")
+DefendingElement = ExtResource("4_j0lr1")
+ModifierAgainstDefending = 2.0
+metadata/_custom_type_script = "uid://dkx586xwxsdfj"
+
+[sub_resource type="Resource" id="Resource_v512m"]
+script = ExtResource("2_1yrfc")
+AttackingElement = ExtResource("3_6hymb")
+DefendingElement = ExtResource("1_qvflx")
+ModifierAgainstDefending = 0.5
+metadata/_custom_type_script = "uid://dkx586xwxsdfj"
 
 [resource]
 script = ExtResource("1_kohmr")
-ModifierAgainstElement = Dictionary[Object, float]({})
+ElementModifiers = Array[Resource]([SubResource("Resource_sto3p"), SubResource("Resource_qx0vj"), SubResource("Resource_aiuoy"), SubResource("Resource_qaeuv"), SubResource("Resource_dyloi"), SubResource("Resource_c3vhr"), SubResource("Resource_jlyjj"), SubResource("Resource_ggx2h"), SubResource("Resource_v512m")])
 metadata/_custom_type_script = "uid://lnmba8op5yox"

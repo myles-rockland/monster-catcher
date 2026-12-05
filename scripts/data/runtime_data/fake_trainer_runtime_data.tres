@@ -2,10 +2,16 @@
 
 [ext_resource type="Script" uid="uid://cmhytncdxb1uc" path="res://scripts/value_reference/IntReference.cs" id="1_1ykko"]
 [ext_resource type="Script" uid="uid://bd2g3xe2pb6xg" path="res://scripts/data/runtime_data/TrainerRuntimeData.cs" id="1_6vc15"]
+[ext_resource type="Script" uid="uid://dymyg13oinhic" path="res://scripts/value_reference/FloatReference.cs" id="1_fsguh"]
 [ext_resource type="Resource" uid="uid://bkxkh6ref0iuv" path="res://data/monster/monster_cindrill.tres" id="2_1ykko"]
 [ext_resource type="Script" uid="uid://dten8rplq25e8" path="res://scripts/data/runtime_data/MonsterRuntimeData.cs" id="3_yqnvn"]
 [ext_resource type="Resource" uid="uid://eusj7xqpo1k4" path="res://data/monster/monster_gulfin.tres" id="4_1ykko"]
 [ext_resource type="Resource" uid="uid://5qj20r26lrik" path="res://data/monster/monster_vulkeo.tres" id="5_fsguh"]
+
+[sub_resource type="Resource" id="Resource_31qpu"]
+script = ExtResource("1_fsguh")
+Value = 12.0
+metadata/_custom_type_script = "uid://dymyg13oinhic"
 
 [sub_resource type="Resource" id="Resource_yqnvn"]
 script = ExtResource("1_1ykko")
@@ -21,8 +27,14 @@ metadata/_custom_type_script = "uid://cmhytncdxb1uc"
 script = ExtResource("3_yqnvn")
 MonsterData = ExtResource("2_1ykko")
 CurrentHP = SubResource("Resource_yqnvn")
+CurrentEP = SubResource("Resource_31qpu")
 CurrentLevel = SubResource("Resource_bkvqp")
 metadata/_custom_type_script = "uid://dten8rplq25e8"
+
+[sub_resource type="Resource" id="Resource_lrqnl"]
+script = ExtResource("1_fsguh")
+Value = 8.0
+metadata/_custom_type_script = "uid://dymyg13oinhic"
 
 [sub_resource type="Resource" id="Resource_3fyr7"]
 script = ExtResource("1_1ykko")
@@ -38,8 +50,14 @@ metadata/_custom_type_script = "uid://cmhytncdxb1uc"
 script = ExtResource("3_yqnvn")
 MonsterData = ExtResource("4_1ykko")
 CurrentHP = SubResource("Resource_3fyr7")
+CurrentEP = SubResource("Resource_lrqnl")
 CurrentLevel = SubResource("Resource_1ykko")
 metadata/_custom_type_script = "uid://dten8rplq25e8"
+
+[sub_resource type="Resource" id="Resource_74wbj"]
+script = ExtResource("1_fsguh")
+Value = 14.0
+metadata/_custom_type_script = "uid://dymyg13oinhic"
 
 [sub_resource type="Resource" id="Resource_tocd4"]
 script = ExtResource("1_1ykko")
@@ -55,6 +73,7 @@ metadata/_custom_type_script = "uid://cmhytncdxb1uc"
 script = ExtResource("3_yqnvn")
 MonsterData = ExtResource("5_fsguh")
 CurrentHP = SubResource("Resource_tocd4")
+CurrentEP = SubResource("Resource_74wbj")
 CurrentLevel = SubResource("Resource_fsguh")
 metadata/_custom_type_script = "uid://dten8rplq25e8"
 

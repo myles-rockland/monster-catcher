@@ -157,8 +157,10 @@ script = ExtResource("13_glc7a")
 BattleMenu = NodePath("../..")
 metadata/_custom_type_script = "uid://bhlgkm0qv10q8"
 
-[node name="CatchBattleMenuState" type="Node" parent="StateMachine" unique_id=1613554987 node_paths=PackedStringArray("BattleMenu")]
+[node name="CatchBattleMenuState" type="Node" parent="StateMachine" unique_id=1613554987 node_paths=PackedStringArray("AttackBattleMenuState", "BattleMenu")]
 script = ExtResource("14_hrcix")
+SelectEvent = ExtResource("15_f44up")
+AttackBattleMenuState = NodePath("../AttackBattleMenuState")
 BattleMenu = NodePath("../..")
 metadata/_custom_type_script = "uid://sbofmt0ttngq"
 

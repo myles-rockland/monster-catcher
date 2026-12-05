@@ -15,6 +15,7 @@ public partial class BattleSprite : Sprite2D
     [Export] public ElementModifierData ElementModifierData { get; set; }
 
     [Export] public TextureProgressBar HealthBar { get; set; }
+    [Export] public TextureProgressBar EnergyBar { get; set; }
 
     public MonsterRuntimeData MonsterRuntimeData { get; set; }
     public bool IsPlayable = true;
@@ -68,6 +69,8 @@ public partial class BattleSprite : Sprite2D
         MonsterNameLabel.Text = MonsterRuntimeData.MonsterData.MonsterName;
         HealthBar.MaxValue = MonsterRuntimeData.MonsterData.Stats.MaxHP;
         HealthBar.Value = MonsterRuntimeData.CurrentHP.Value; // Maybe HP carries over from other battles
+        EnergyBar.MaxValue = MonsterRuntimeData.MonsterData.Stats.MaxEP;
+        EnergyBar.Value = MonsterRuntimeData.CurrentEP.Value;
     }
 
     public override void _Process(double delta)
@@ -93,12 +96,51 @@ public partial class BattleSprite : Sprite2D
         AnimationPlayer.AnimationFinished += onAnimationFinished;
     }
 
-    public void ChangeHealth(double damageAmount, ElementData elementData)
+    public void ChangeHealth(double damageAmount, ElementData attackingElement)
     {
-        var modifier = ElementModifierData.ModifierAgainstElement[elementData][MonsterRuntimeData.MonsterData.Element];
+        var modifier = 1f;
+
+        foreach (var item in ElementModifierData.ElementModifiers)
+        {
+            if (attackingElement == item.AttackingElement
+                && MonsterRuntimeData.MonsterData.Element == item.DefendingElement)
+            {
+                modifier = item.ModifierAgainstDefending;
+                break;
+            }
+        }
+
         MonsterRuntimeData.CurrentHP.Value -= (int)(damageAmount * modifier);
 
         var tween = CreateTween();
         tween.TweenProperty(HealthBar, "value", MonsterRuntimeData.CurrentHP.Value, 0.5);
+    }
+
+    public void ChangeEnergy(double amount)
+    {
+        MonsterRuntimeData.CurrentEP.Value += (float)amount;
+        MonsterRuntimeData.CurrentEP.Value = Mathf.Clamp(MonsterRuntimeData.CurrentEP.Value, 0f, MonsterRuntimeData.MonsterData.Stats.MaxEP);
+
+        var tween = CreateTween();
+        tween.TweenProperty(EnergyBar, "value", MonsterRuntimeData.CurrentEP.Value, 0.5);
+    }
+
+    public AttackData GetRandomAttack()
+    {
+        var attacks = MonsterRuntimeData.MonsterData.Attacks;
+        var availableAttacks = new Godot.Collections.Array<AttackData>();
+
+        foreach (var attack in attacks)
+        {
+            if (attack.Value.Cost <= MonsterRuntimeData.CurrentEP.Value)
+            {
+                availableAttacks.Add(attack.Value);
+            }
+        }
+
+        if (availableAttacks.Count > 0)
+            return availableAttacks.PickRandom();
+        else
+            return null;
     }
 }

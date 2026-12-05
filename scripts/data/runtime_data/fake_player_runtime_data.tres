@@ -7,6 +7,12 @@
 [ext_resource type="Script" uid="uid://dten8rplq25e8" path="res://scripts/data/runtime_data/MonsterRuntimeData.cs" id="3_4nkol"]
 [ext_resource type="Resource" uid="uid://c6ktiv1gu3d47" path="res://data/monster/monster_atrox.tres" id="4_dfaj3"]
 [ext_resource type="Resource" uid="uid://3fjw5u5upeu4" path="res://data/monster/monster_jacana.tres" id="5_1r4vl"]
+[ext_resource type="Script" uid="uid://dymyg13oinhic" path="res://scripts/value_reference/FloatReference.cs" id="5_4nkol"]
+
+[sub_resource type="Resource" id="Resource_yqnvn"]
+script = ExtResource("5_4nkol")
+Value = 2.0
+metadata/_custom_type_script = "uid://dymyg13oinhic"
 
 [sub_resource type="Resource" id="Resource_3v2sh"]
 script = ExtResource("1_3v2sh")
@@ -22,8 +28,14 @@ metadata/_custom_type_script = "uid://cmhytncdxb1uc"
 script = ExtResource("3_4nkol")
 MonsterData = ExtResource("2_ic3at")
 CurrentHP = SubResource("Resource_3v2sh")
+CurrentEP = SubResource("Resource_yqnvn")
 CurrentLevel = SubResource("Resource_mmpho")
 metadata/_custom_type_script = "uid://dten8rplq25e8"
+
+[sub_resource type="Resource" id="Resource_1vhvf"]
+script = ExtResource("5_4nkol")
+Value = 8.0
+metadata/_custom_type_script = "uid://dymyg13oinhic"
 
 [sub_resource type="Resource" id="Resource_ic3at"]
 script = ExtResource("1_3v2sh")
@@ -39,8 +51,14 @@ metadata/_custom_type_script = "uid://cmhytncdxb1uc"
 script = ExtResource("3_4nkol")
 MonsterData = ExtResource("4_dfaj3")
 CurrentHP = SubResource("Resource_ic3at")
+CurrentEP = SubResource("Resource_1vhvf")
 CurrentLevel = SubResource("Resource_4nkol")
 metadata/_custom_type_script = "uid://dten8rplq25e8"
+
+[sub_resource type="Resource" id="Resource_hfg43"]
+script = ExtResource("5_4nkol")
+Value = 0.4
+metadata/_custom_type_script = "uid://dymyg13oinhic"
 
 [sub_resource type="Resource" id="Resource_dfaj3"]
 script = ExtResource("1_3v2sh")
@@ -56,6 +74,7 @@ metadata/_custom_type_script = "uid://cmhytncdxb1uc"
 script = ExtResource("3_4nkol")
 MonsterData = ExtResource("5_1r4vl")
 CurrentHP = SubResource("Resource_dfaj3")
+CurrentEP = SubResource("Resource_hfg43")
 CurrentLevel = SubResource("Resource_1r4vl")
 metadata/_custom_type_script = "uid://dten8rplq25e8"
 
